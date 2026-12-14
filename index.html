@@ -9,6 +9,14 @@
       name="description"
       content="SAMALI — Suite of Software Applications for Ministry’s Administration, Liaisoning and Interaction. One login for STIRA, MILAN, MIDAS and AEBAS."
     />
+    <script>
+      // Apply the saved or OS theme before first paint (mirrors AccessibilityContext)
+      try {
+        var t = JSON.parse(localStorage.getItem('samali:theme'))
+        document.documentElement.dataset.theme =
+          t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+      } catch (e) {}
+    </script>
     <title>SAMALI · Ministry of Statistics &amp; Programme Implementation</title>
   </head>
   <body>

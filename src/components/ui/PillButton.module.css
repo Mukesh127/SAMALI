@@ -11,7 +11,7 @@
 }
 
 .pill:hover:not(:disabled) {
-  background: #e6e6e6;
+  background: var(--color-pill-hover);
 }
 
 .pill:active:not(:disabled) {
@@ -39,6 +39,7 @@
 }
 
 .icon {
+  display: flex;
   flex-shrink: 0;
   transition: transform var(--duration) var(--ease-out);
 }

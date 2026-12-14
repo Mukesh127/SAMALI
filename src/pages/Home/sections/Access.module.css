@@ -33,12 +33,6 @@
   gap: 16px;
 }
 
-.index {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-accent);
-}
-
 .title {
   font-size: 2.25rem;
   font-weight: 300;

@@ -8,7 +8,7 @@ const FONT_CONTROLS = [
 ] as const
 
 export default function UtilityBar() {
-  const { fontStep, setFontStep, highContrast, toggleContrast } = useAccessibility()
+  const { fontStep, setFontStep, highContrast, toggleContrast, theme, toggleTheme } = useAccessibility()
 
   return (
     <div className={styles.bar}>
@@ -46,6 +46,16 @@ export default function UtilityBar() {
           <li>
             <button type="button" className={styles.tool} aria-pressed={highContrast} onClick={toggleContrast}>
               Contrast
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              className={styles.tool}
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            >
+              {theme === 'dark' ? 'Light' : 'Dark'}
             </button>
           </li>
           <li>

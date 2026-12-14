@@ -1,15 +1,12 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type TouchEvent } from 'react'
 import PillButton from '../../../components/ui/PillButton'
-import UnderlineLink from '../../../components/ui/UnderlineLink'
 import { heroSlides, type BannerSlide, type ContentSlide } from '../../../data/home'
-import arrowRight from '../../../assets/icons/arrow-right.svg'
 import pauseIcon from '../../../assets/icons/pause.svg'
 import playIcon from '../../../assets/icons/play.svg'
 import styles from './Hero.module.css'
 
 const SLIDE_MS = 7000
 const SWIPE_PX = 50
-const pad = (n: number) => String(n).padStart(2, '0')
 
 export default function Hero() {
   const [index, setIndex] = useState(0)
@@ -17,22 +14,17 @@ export default function Hero() {
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
   const touchX = useRef<number | null>(null)
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
   const total = heroSlides.length
   const slide = heroSlides[index]
 
   const goTo = (i: number) => setIndex((i + total) % total)
+  const next = () => goTo(index + 1)
 
-  const onTabKey = (e: KeyboardEvent) => {
+  const onActionsKey = (e: KeyboardEvent) => {
     const delta = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
-    let next: number | undefined
-    if (delta) next = (index + delta + total) % total
-    if (e.key === 'Home') next = 0
-    if (e.key === 'End') next = total - 1
-    if (next === undefined) return
+    if (!delta) return
     e.preventDefault()
-    goTo(next)
-    tabRefs.current[next]?.focus()
+    goTo(index + delta)
   }
 
   const onTouchStart = (e: TouchEvent) => {
@@ -48,13 +40,13 @@ export default function Hero() {
 
   return (
     <section
-      className={`${styles.hero} ${slide.kind === 'banner' ? styles.onBanner : ''}`}
+      className={`force-dark ${styles.hero} ${slide.kind === 'banner' ? styles.onBanner : ''}`}
       aria-roledescription="carousel"
       aria-label="SAMALI highlights"
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
-      {/* Page heading; each slide's headline is an h2 so banner slides don't leave the page without an h1 */}
+      {/* Page heading; slides carry statements or artwork, not headings */}
       <h1 className="visually-hidden">SAMALI — one login for every office service</h1>
 
       <div className={styles.media} aria-hidden="true">
@@ -76,8 +68,7 @@ export default function Hero() {
 
       <div className={`container ${styles.content}`}>
         <div
-          id="hero-slide"
-          role="tabpanel"
+          role="group"
           aria-roledescription="slide"
           aria-label={`${index + 1} of ${total}`}
           aria-live={paused ? 'polite' : 'off'}
@@ -91,54 +82,35 @@ export default function Hero() {
           )}
         </div>
 
-        <div className={styles.controls}>
-          <div className={styles.controlsGroup}>
-            <div className={styles.tabs} role="tablist" aria-label="Choose slide" onKeyDown={onTabKey}>
-              {heroSlides.map((s, i) => (
-                <button
-                  key={s.id}
-                  ref={(el) => { tabRefs.current[i] = el }}
-                  type="button"
-                  role="tab"
-                  id={`hero-tab-${s.id}`}
-                  aria-selected={i === index}
-                  aria-controls="hero-slide"
-                  tabIndex={i === index ? 0 : -1}
-                  className={`${styles.tab} ${i === index ? styles.tabActive : ''}`}
-                  onClick={() => goTo(i)}
-                >
-                  <span className={styles.tabTrack} aria-hidden="true">
-                    {i === index && (
-                      <span
-                        key={`${s.id}-${index}`}
-                        className={styles.tabProgress}
-                        style={{
-                          '--slide-ms': `${SLIDE_MS}ms`,
-                          animationPlayState: paused ? 'paused' : 'running',
-                        } as CSSProperties}
-                        onAnimationEnd={() => goTo(index + 1)}
-                      />
-                    )}
-                  </span>
-                  <span className={styles.tabLabel}>
-                    <span className={styles.tabIndex}>{pad(i + 1)}</span>
-                    {s.tab}
-                  </span>
-                </button>
-              ))}
-            </div>
+        <div className={styles.actions} onKeyDown={onActionsKey}>
+          {slide.kind === 'content' && (
+            <PillButton to={slide.cta.to} size="lg" icon="arrowRight">
+              {slide.cta.label}
+            </PillButton>
+          )}
 
-            <button
-              type="button"
-              className={styles.toggle}
-              onClick={() => setPaused((p) => !p)}
-              aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
-            >
-              <img src={paused ? playIcon : pauseIcon} alt="" width={14} height={14} />
-            </button>
-          </div>
-
-          {slide.kind === 'content' && slide.caption && <p className={styles.caption}>{slide.caption}</p>}
+          <button
+            type="button"
+            className={styles.toggle}
+            onClick={() => setPaused((p) => !p)}
+            aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+          >
+            {/* Ring stroke counts down to the next slide; keyed per slide so it restarts */}
+            <svg className={styles.ring} viewBox="0 0 52 52" aria-hidden="true">
+              <circle className={styles.ringTrack} cx="26" cy="26" r="25" pathLength={100} />
+              <circle
+                key={slide.id}
+                className={`${styles.ringProgress} ${paused ? styles.ringPaused : ''}`}
+                cx="26"
+                cy="26"
+                r="25"
+                pathLength={100}
+                style={{ '--slide-ms': `${SLIDE_MS}ms` } as CSSProperties}
+                onAnimationEnd={next}
+              />
+            </svg>
+            <img src={paused ? playIcon : pauseIcon} alt="" width={14} height={14} />
+          </button>
         </div>
       </div>
     </section>
@@ -148,19 +120,9 @@ export default function Hero() {
 function SlideCopy({ slide }: { slide: ContentSlide }) {
   return (
     <div className={styles.copyInner}>
-      <p className="eyebrow">{slide.eyebrow}</p>
-      <h2 className={styles.title}>
-        {slide.title[0]}
-        <br />
-        {slide.title[1]}
-      </h2>
-      <p className={styles.lede}>{slide.lede}</p>
-      <div className={styles.ctas}>
-        <PillButton to="/login/parichay" size="lg" icon={arrowRight}>
-          Login with Parichay
-        </PillButton>
-        <UnderlineLink to={slide.link.to}>{slide.link.label}</UnderlineLink>
-      </div>
+      <p className={styles.statement}>
+        <strong>{slide.lead}</strong> {slide.body} — <strong>{slide.emphasis}</strong>
+      </p>
     </div>
   )
 }

@@ -13,7 +13,6 @@ export interface Application {
   slug: string
   name: string
   fullName: string
-  tagline: string
   image: string
   href: string
   menuLinks: MenuLink[]
@@ -24,7 +23,6 @@ export const applications: Application[] = [
     slug: 'stira',
     name: 'STIRA',
     fullName: 'Stationery Inventory Interface for Record and Allocation',
-    tagline: 'Request stationery. Return what you don’t need.',
     image: stiraPhoto,
     href: '/apps/stira',
     menuLinks: [
@@ -37,7 +35,6 @@ export const applications: Application[] = [
     slug: 'milan',
     name: 'MILAN',
     fullName: 'Meeting Information, Location and Arrangement',
-    tagline: 'Book a room — physical or hybrid.',
     image: milanPhoto,
     href: '/apps/milan',
     menuLinks: [
@@ -50,7 +47,6 @@ export const applications: Application[] = [
     slug: 'midas',
     name: 'MIDAS',
     fullName: 'Management Interface for Information on Digital Application Assets and Systems',
-    tagline: 'Every system, tracked to security setup.',
     image: midasPhoto,
     href: '/apps/midas',
     menuLinks: [
@@ -63,18 +59,10 @@ export const applications: Application[] = [
     slug: 'aebas',
     name: 'AEBAS',
     fullName: 'Aadhaar Enabled Biometric Attendance System',
-    tagline: 'Your attendance, same login.',
     image: aebasPhoto,
     href: '/apps/aebas',
     menuLinks: [{ label: 'View my attendance', to: '/apps/aebas/attendance' }],
   },
-]
-
-export const accessLinks: MenuLink[] = [
-  { label: 'Register on SAMALI', to: '/register' },
-  { label: 'Login with Parichay', to: '/login/parichay' },
-  { label: 'Login with SAMALI ID', to: '/login' },
-  { label: 'Registration status', to: '/registration-status' },
 ]
 
 interface SlideBase {
@@ -84,16 +72,17 @@ interface SlideBase {
   showUntil?: string
 }
 
-/** Photo slide: SAMALI headline, lede and CTAs are rendered over the image */
+/**
+ * Photo slide with a one-sentence statement over the image, rendered as
+ * "<lead> <body> — <emphasis>" with lead and emphasis in white, plus one button.
+ */
 export interface ContentSlide extends SlideBase {
   kind: 'content'
-  eyebrow: string
-  title: [string, string]
-  lede: string
+  lead: string
+  body: string
+  emphasis: string
   image: string
-  caption?: string
-  // Secondary CTA; the primary CTA is always "Login with Parichay"
-  link: MenuLink
+  cta: MenuLink
 }
 
 /**
@@ -112,15 +101,15 @@ export interface BannerSlide extends SlideBase {
 
 export type HeroSlide = ContentSlide | BannerSlide
 
-const appSlide = (app: Application, title: [string, string], lede: string): ContentSlide => ({
+const appSlide = (app: Application, body: string, emphasis: string): ContentSlide => ({
   kind: 'content',
   id: app.slug,
   tab: app.name,
-  eyebrow: `${app.name} · ${app.fullName}`,
-  title,
-  lede,
+  lead: app.name,
+  body,
+  emphasis,
   image: app.image,
-  link: { label: `Open ${app.name}`, to: app.href },
+  cta: { label: `Open ${app.name}`, to: app.href },
 })
 
 const [stira, milan, midas, aebas] = applications
@@ -130,28 +119,32 @@ const allHeroSlides: HeroSlide[] = [
     kind: 'content',
     id: 'samali',
     tab: 'SAMALI',
-    eyebrow: 'Ministry of Statistics & Programme Implementation',
-    title: ['One login.', 'Every office service.'],
-    lede: 'STIRA, MILAN, MIDAS and AEBAS — as per your role.',
+    lead: 'SAMALI',
+    body: 'is the Suite of Software Applications for Ministry’s Administration, Liaisoning and Interaction',
+    emphasis: 'one place to request, book, track and record.',
     image: heroNorthBlock,
-    caption: 'North Block, Raisina Hill — New Delhi',
-    link: { label: 'Use SAMALI ID', to: '/login' },
+    cta: { label: 'Open SAMALI', to: '/login' },
   },
-  {
-    kind: 'banner',
-    id: 'mann-ki-baat-dec-2026',
-    tab: 'Mann Ki Baat',
-    alt: 'Share your ideas and suggestions with the PM for Mann Ki Baat on 27 December 2026. Click here or dial 1800 11 7800 (toll-free).',
-    desktopImage: '/banners/mann-ki-baat-desktop.jpg',
-    mobileImage: '/banners/mann-ki-baat-mobile.jpg',
-    // TODO: confirm the official submission link
-    href: undefined,
-    showUntil: '2026-12-27T23:59:59+05:30',
-  },
-  appSlide(stira, ['Stationery,', 'on request.'], 'Raise a requisition, return an issued item and track your requests.'),
-  appSlide(milan, ['Book a room.', 'Physical or hybrid.'], 'Book a meeting room, request a hybrid meeting and manage your bookings.'),
-  appSlide(midas, ['Every system,', 'tracked & secured.'], 'Request a system, track its installation and see your assigned assets.'),
-  appSlide(aebas, ['Your attendance,', 'same login.'], 'View your attendance with the same SAMALI login.'),
+  appSlide(
+    stira,
+    'is the Stationery Inventory Interface for Record and Allocation',
+    'raise a requisition, return what you don’t need and track every request.',
+  ),
+  appSlide(
+    milan,
+    'is the Meeting Information, Location and Arrangement system',
+    'book a room for a physical or hybrid meeting and manage your bookings.',
+  ),
+  appSlide(
+    midas,
+    'is the Management Interface for Information on Digital Application Assets and Systems',
+    'every system tracked, from hardware and network to security setup.',
+  ),
+  appSlide(
+    aebas,
+    'is the Aadhaar Enabled Biometric Attendance System',
+    'view your attendance with the same SAMALI login.',
+  ),
 ]
 
 // Evaluated on page load; expired banners drop out of the slider.

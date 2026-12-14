@@ -1,31 +1,5 @@
-/* Design tokens — sourced from Figma "Home v3 – Desktop 1440 (colour)" */
+/* Design tokens — dark palette sourced from Figma "Home v3 – Desktop 1440 (colour)" */
 :root {
-  /* Colour */
-  --color-bg: #0a0a0a;
-  --color-bg-utility: #000;
-  --color-bg-hero: #111;
-  --color-surface-inverse: #fff;
-  --color-text: #fff;
-  --color-text-strong: #ededed;
-  --color-text-secondary: #bdbdbd;
-  --color-text-muted: #8f8f8f;
-  --color-text-inverse: #0a0a0a;
-  --color-accent: #f0883e;
-  --color-hairline: #1f1f1f;
-  --color-border-header: rgb(255 255 255 / 0.12);
-  --color-divider-brand: rgb(255 255 255 / 0.2);
-  --color-border-subtle: rgb(255 255 255 / 0.25);
-  --color-border-control: rgb(255 255 255 / 0.3);
-  --color-border-strong: rgb(255 255 255 / 0.35);
-  --color-underline: rgb(255 255 255 / 0.5);
-  --color-overlay: rgb(0 0 0 / 0.5);
-
-  /* Forms (not in the homepage Figma; derived from the palette above) */
-  --color-surface-field: #141414;
-  --color-border-field: #2e2e2e;
-  --color-danger: #ff8a7a;
-  --color-danger-bg: rgb(255 138 122 / 0.08);
-
   /* Typography */
   --font-sans: 'Geist Variable', system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
@@ -49,8 +23,82 @@
   :root { --gutter: 20px; }
 }
 
+/*
+ * Dark theme (default). `.force-dark` re-applies it to areas that sit on photography
+ * (hero, the header over the hero, the login photo panel) so they stay dark in the light theme.
+ */
+:root,
+.force-dark {
+  color-scheme: dark;
+  --color-bg: #0a0a0a;
+  --color-bg-utility: #000;
+  --color-bg-hero: #111;
+  --color-surface-inverse: #fff;
+  --color-surface-card: #111;
+  --color-text: #fff;
+  --color-text-strong: #ededed;
+  --color-text-secondary: #bdbdbd;
+  --color-text-muted: #8f8f8f;
+  --color-text-inverse: #0a0a0a;
+  --color-accent: #f0883e;
+  --color-hairline: #1f1f1f;
+  --color-border-header: rgb(255 255 255 / 0.12);
+  --color-divider-brand: rgb(255 255 255 / 0.2);
+  --color-border-subtle: rgb(255 255 255 / 0.25);
+  --color-border-control: rgb(255 255 255 / 0.3);
+  --color-border-strong: rgb(255 255 255 / 0.35);
+  --color-underline: rgb(255 255 255 / 0.5);
+  --color-overlay: rgb(0 0 0 / 0.5);
+  --color-hover-tint: rgb(255 255 255 / 0.06);
+  --color-pill-hover: #e6e6e6;
+  --color-scrim: rgb(0 0 0 / 0.6);
+  /* The State Emblem artwork is white */
+  --emblem-filter: none;
+
+  /* Forms (not in the homepage Figma; derived from the palette above) */
+  --color-surface-field: #141414;
+  --color-field-focus: #181818;
+  --color-border-field: #2e2e2e;
+  --color-placeholder: #5c5c5c;
+  --color-danger: #ff8a7a;
+  --color-danger-bg: rgb(255 138 122 / 0.08);
+}
+
+/* Light theme: same structure, warm off-white surfaces; accent darkened to keep AA contrast */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #f7f6f3;
+  --color-bg-utility: #ebe9e4;
+  --color-surface-inverse: #0a0a0a;
+  --color-surface-card: #fff;
+  --color-text: #0a0a0a;
+  --color-text-strong: #1a1a1a;
+  --color-text-secondary: #3d3d3d;
+  --color-text-muted: #666;
+  --color-text-inverse: #fff;
+  --color-accent: #c2410c;
+  --color-hairline: #e3e1dc;
+  --color-border-header: rgb(0 0 0 / 0.1);
+  --color-divider-brand: rgb(0 0 0 / 0.18);
+  --color-border-subtle: rgb(0 0 0 / 0.18);
+  --color-border-control: rgb(0 0 0 / 0.25);
+  --color-border-strong: rgb(0 0 0 / 0.3);
+  --color-underline: rgb(0 0 0 / 0.45);
+  --color-hover-tint: rgb(0 0 0 / 0.05);
+  --color-pill-hover: #2a2a2a;
+  --color-scrim: rgb(20 20 20 / 0.35);
+  --emblem-filter: invert(1);
+  --color-surface-field: #fff;
+  --color-field-focus: #fff;
+  --color-border-field: #d6d3cc;
+  --color-placeholder: #9a9a9a;
+  --color-danger: #b42318;
+  --color-danger-bg: rgb(180 35 24 / 0.06);
+}
+
 /* High contrast mode (toggled from the utility bar) */
-:root[data-contrast='high'] {
+:root[data-contrast='high'],
+:root[data-contrast='high'] .force-dark {
   --color-bg: #000;
   --color-bg-hero: #000;
   --color-text-secondary: #fff;
@@ -66,4 +114,23 @@
   --color-surface-field: #000;
   --color-border-field: #fff;
   --color-danger: #ffb3a8;
+}
+
+:root[data-theme='light'][data-contrast='high'] {
+  --color-bg: #fff;
+  --color-bg-utility: #fff;
+  --color-surface-card: #fff;
+  --color-text: #000;
+  --color-text-secondary: #000;
+  --color-text-muted: #1f1f1f;
+  --color-accent: #9a3412;
+  --color-hairline: #000;
+  --color-border-header: #000;
+  --color-border-subtle: #000;
+  --color-border-control: #000;
+  --color-border-strong: #000;
+  --color-underline: #000;
+  --color-surface-field: #fff;
+  --color-border-field: #000;
+  --color-danger: #8f1d12;
 }

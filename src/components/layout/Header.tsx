@@ -4,12 +4,14 @@ import PillButton from '../ui/PillButton'
 import Icon from '../ui/Icon'
 import Brand from './Brand'
 import MegaMenu from './MegaMenu'
+import { applications } from '../../data/home'
 import styles from './Header.module.css'
 
 const MENU_ID = 'mega-menu'
 
 export default function Header({ overlay }: { overlay: boolean }) {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
+  const loginApp = pathname === '/login' ? new URLSearchParams(search).get('app') : null
   // Remember which route the menu was opened on, so navigating anywhere closes it
   const [openedOn, setOpenedOn] = useState<string | null>(null)
   const menuOpen = openedOn === pathname
@@ -38,7 +40,8 @@ export default function Header({ overlay }: { overlay: boolean }) {
     }
   }, [menuOpen])
 
-  const classes = [styles.header, overlay && styles.overlay, menuOpen && styles.menuOpen]
+  // Over the hero photo the header keeps the dark palette; once the menu opens it follows the theme
+  const classes = [styles.header, overlay && styles.overlay, menuOpen && styles.menuOpen, overlay && !menuOpen && 'force-dark']
     .filter(Boolean)
     .join(' ')
 
@@ -51,6 +54,23 @@ export default function Header({ overlay }: { overlay: boolean }) {
           </Link>
 
           <div className={styles.actions}>
+            <nav aria-label="Products" className={styles.products}>
+              <ul>
+                {applications.map((app) => (
+                  <li key={app.slug}>
+                    {/* Every product needs a SAMALI sign-in first; login sends the user on to the app */}
+                    <Link
+                      to={`/login?app=${app.slug}`}
+                      title={app.fullName}
+                      aria-current={loginApp === app.slug ? 'page' : undefined}
+                      className={`${styles.product} ${loginApp === app.slug ? styles.productActive : ''}`}
+                    >
+                      {app.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
             {!pathname.startsWith('/login') && <PillButton to="/login">Login</PillButton>}
             <button
               ref={toggleRef}

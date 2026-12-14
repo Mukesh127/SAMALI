@@ -1,10 +1,11 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import Icon, { type IconName } from './Icon'
 import styles from './PillButton.module.css'
 
 interface CommonProps {
   size?: 'md' | 'lg'
-  icon?: string
+  icon?: IconName
   block?: boolean
   children: ReactNode
 }
@@ -18,7 +19,7 @@ export default function PillButton(props: LinkProps | ButtonProps) {
   const content = (
     <>
       <span>{children}</span>
-      {icon && <img src={icon} alt="" width={16} height={16} className={styles.icon} />}
+      {icon && <span className={styles.icon}><Icon name={icon} size={16} /></span>}
     </>
   )
 

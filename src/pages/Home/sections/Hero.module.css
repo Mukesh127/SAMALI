@@ -58,14 +58,14 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 72px;
+  gap: 44px;
   padding-top: var(--header-h);
-  padding-bottom: 56px;
+  padding-bottom: 96px;
 }
 
 .copy {
-  max-width: 820px;
-  min-height: 375px;
+  max-width: 1040px;
+  min-height: 300px;
   display: flex;
   align-items: flex-end;
 }
@@ -74,9 +74,6 @@
   animation: copy-in 700ms var(--ease-out) both;
 }
 
-.copyInner > :nth-child(2) { animation-delay: 60ms; }
-.copyInner > :nth-child(3) { animation-delay: 120ms; }
-.copyInner > :nth-child(4) { animation-delay: 180ms; }
 
 /* ---------- Banner (finished artwork) ---------- */
 
@@ -138,149 +135,94 @@
   }
 }
 
-.copy :global(.eyebrow) {
+.statement {
+  font-size: clamp(1.75rem, 3.06vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
   color: var(--color-text-secondary);
+  text-wrap: pretty;
 }
 
-.title {
-  margin-top: 28px;
-  font-size: clamp(3rem, 6.67vw, 6rem);
-  font-weight: 300;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+.statement strong {
+  font-weight: inherit;
   color: var(--color-text);
 }
 
-.lede {
-  margin-top: 28px;
-  font-size: 1.125rem;
-  color: var(--color-text-secondary);
-}
+/* ---------- Actions: CTA with countdown + pause ---------- */
 
-.ctas {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 20px 28px;
-  margin-top: 40px;
-}
-
-/* ---------- Controls ---------- */
-
-.controls {
+/* Padding is offset by negative margin so nothing moves when the banner backdrop appears */
+.actions {
   position: relative;
   z-index: 1;
   display: flex;
-  align-items: flex-end;
-  gap: 24px;
-}
-
-/* Padding is offset by negative margin so the tabs don't move when the backdrop appears */
-.controlsGroup {
-  display: flex;
-  align-items: flex-end;
-  gap: 24px;
-  margin: -14px -18px;
-  padding: 14px 18px;
-  border-radius: 6px;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+  margin: -12px;
+  padding: 12px;
+  border-radius: var(--radius-pill);
   transition: background 400ms var(--ease-out);
 }
 
-/* Over light banner artwork the tabs need their own dark backdrop */
-.onBanner .controlsGroup {
+/* Over light banner artwork the controls need their own dark backdrop */
+.onBanner .actions {
   background: rgb(10 10 10 / 0.82);
   backdrop-filter: blur(8px);
 }
 
-.tabs {
-  display: flex;
-  gap: 24px;
-}
-
-.tab {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 112px;
-  text-align: left;
-  white-space: nowrap;
-}
-
-.tabTrack {
-  position: relative;
-  height: 2px;
-  background: var(--color-border-subtle);
-  overflow: hidden;
-}
-
-.tabProgress {
-  position: absolute;
-  inset: 0;
-  background: var(--color-accent);
-  transform-origin: left;
-  animation-name: tab-progress;
-  animation-duration: var(--slide-ms);
-  animation-timing-function: linear;
-  animation-fill-mode: both;
-}
-
-@keyframes tab-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-.tabLabel {
-  display: flex;
-  gap: 8px;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--color-text-muted);
-  transition: color var(--duration) var(--ease-out);
-}
-
-.tabIndex {
-  font-family: var(--font-mono);
-  font-weight: 400;
-  letter-spacing: 0;
-}
-
-.tab:hover .tabLabel,
-.tabActive .tabLabel {
-  color: var(--color-text);
-}
-
-.tabActive .tabIndex {
-  color: var(--color-accent);
-}
-
 .toggle {
+  position: relative;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--color-border-control);
+  width: 52px;
+  height: 52px;
   border-radius: var(--radius-pill);
-  transition: border-color var(--duration) var(--ease-out);
+  transition: background var(--duration) var(--ease-out);
 }
 
 .toggle:hover {
-  border-color: var(--color-text);
+  background: rgb(255 255 255 / 0.06);
 }
 
-.caption {
-  margin-left: auto;
-  align-self: center;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  color: var(--color-text-muted);
-  white-space: nowrap;
+/* Countdown ring: the stroke draws clockwise from 12 o'clock over one slide */
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke-width: 1.5;
+  overflow: visible;
+}
+
+.ringTrack {
+  stroke: var(--color-border-control);
+}
+
+.ringProgress {
+  stroke: var(--color-accent);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: ring-progress var(--slide-ms) linear forwards;
+}
+
+/* Hold the countdown while paused, or while someone is about to click the slide's button */
+.ringPaused,
+.actions:has(a:hover, a:focus-visible) .ringProgress {
+  animation-play-state: paused;
+}
+
+@keyframes ring-progress {
+  to { stroke-dashoffset: 0; }
 }
 
 /* Keep the slide timer real even when other motion is reduced globally */
 @media (prefers-reduced-motion: reduce) {
-  .tabProgress {
+  .ringProgress {
     animation-duration: var(--slide-ms) !important;
   }
 }
@@ -288,10 +230,6 @@
 @media (max-width: 1024px) {
   .hero {
     --stage-h: max(58.333vw, 400px);
-  }
-
-  .caption {
-    display: none;
   }
 }
 
@@ -301,56 +239,17 @@
   }
 
   .content {
-    gap: 40px;
-    padding-bottom: 32px;
+    gap: 32px;
+    padding-bottom: 48px;
   }
 
   .copy {
     min-height: 0;
   }
 
-  .title {
-    font-size: clamp(2.5rem, 11vw, 3.5rem);
-    margin-top: 20px;
-  }
-
-  .lede {
-    margin-top: 20px;
-    font-size: 1rem;
-  }
-
-  .ctas {
-    margin-top: 32px;
-  }
-
-  .controlsGroup {
-    flex: 1;
-    gap: 12px;
-    margin: -8px -12px;
-    padding: 8px 12px;
-  }
-
-  .tabs {
-    flex: 1;
-    gap: 6px;
-  }
-
-  .tab {
-    flex: 1;
-    min-width: 0;
-  }
-
-  /* Bars only on small screens; labels are still read by screen readers */
-  .tabLabel {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-  }
-
-  .tab {
-    padding-block: 12px;
+  .statement {
+    font-size: clamp(1.375rem, 6vw, 1.75rem);
+    line-height: 1.3;
   }
 }
 

@@ -37,4 +37,3 @@ SPA fallback so `/login` etc. load directly, security and cache headers).
 
 - Hero slides, apps, menu links: `src/data/home.ts`
 - Banners: `public/banners/` — desktop 2880 × 1680, mobile 1170 × 2280 (see `BannerSlide` in `src/data/home.ts`)
-- Original banner PNGs: `design-assets/` (not deployed)

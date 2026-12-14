@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import Icon from '../ui/Icon'
-import { accessLinks, applications } from '../../data/home'
+import { applications } from '../../data/home'
 import styles from './MegaMenu.module.css'
 
 interface MegaMenuProps {
@@ -10,8 +10,6 @@ interface MegaMenuProps {
 }
 
 export default function MegaMenu({ id, open, onNavigate }: MegaMenuProps) {
-  const [register, ...signIn] = accessLinks
-
   return (
     <div id={id} className={`${styles.panel} ${open ? styles.open : ''}`} inert={!open}>
       <nav className={`container ${styles.inner}`} aria-label="Applications">
@@ -37,23 +35,6 @@ export default function MegaMenu({ id, open, onNavigate }: MegaMenuProps) {
             </Link>
           </div>
         ))}
-
-        <aside className={styles.access} aria-labelledby={`${id}-access`}>
-          <h2 id={`${id}-access`} className="eyebrow">Getting access</h2>
-          <Link to={register.to} className={styles.accessPrimary} onClick={onNavigate}>
-            <span>{register.label}</span>
-            <Icon name="arrowRight" />
-          </Link>
-          {signIn.map((link) => (
-            <Link key={link.to} to={link.to} className={styles.accessLink} onClick={onNavigate}>
-              <span>{link.label}</span>
-              <Icon name="arrowRight" />
-            </Link>
-          ))}
-          <p className={styles.note}>
-            Access to each application is granted by the Super Admin, as per your designation.
-          </p>
-        </aside>
       </nav>
     </div>
   )

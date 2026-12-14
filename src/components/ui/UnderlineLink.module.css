@@ -15,6 +15,7 @@
 }
 
 .icon {
+  display: flex;
   flex-shrink: 0;
   transition: transform var(--duration) var(--ease-out);
 }

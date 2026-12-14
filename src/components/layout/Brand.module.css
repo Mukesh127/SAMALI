@@ -11,6 +11,10 @@
   height: 36px;
 }
 
+.emblem img {
+  filter: var(--emblem-filter);
+}
+
 .divider {
   width: 1px;
   height: 22px;

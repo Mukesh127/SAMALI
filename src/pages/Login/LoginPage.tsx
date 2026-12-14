@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import PillButton from '../../components/ui/PillButton'
 import TextField from '../../components/ui/TextField'
 import Icon from '../../components/ui/Icon'
@@ -13,7 +13,6 @@ import {
   startParichayLogin,
 } from '../../services/auth'
 import heroPhoto from '../../assets/images/hero-north-block.jpg'
-import arrowRight from '../../assets/icons/arrow-right.svg'
 import { PARICHAY_UNAVAILABLE } from './ParichayRedirect'
 import styles from './LoginPage.module.css'
 
@@ -35,6 +34,10 @@ function validate(samaliId: string, password: string): FieldErrors {
 export default function LoginPage() {
   usePageTitle('Sign in')
   const navigate = useNavigate()
+  // Set when arriving from a product link, e.g. /login?app=stira; only known slugs are honoured
+  const [searchParams] = useSearchParams()
+  const appSlug = searchParams.get('app')
+  const targetApp = applications.find((a) => a.slug === appSlug)
   const formRef = useRef<HTMLFormElement>(null)
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const arrivedWithoutParichay = useLocation().state?.notice === PARICHAY_UNAVAILABLE
@@ -67,7 +70,7 @@ export default function LoginPage() {
     setSubmitting(true)
     try {
       await signInWithSamaliId({ samaliId: samaliId.trim(), password })
-      navigate('/dashboard')
+      navigate(targetApp?.href ?? '/dashboard')
     } catch (err) {
       setFormError(err instanceof AuthError ? err.message : 'Something went wrong. Please try again.')
       setSubmitting(false)
@@ -76,7 +79,7 @@ export default function LoginPage() {
 
   return (
     <section className={`container ${styles.page}`}>
-      <div className={styles.visual} aria-hidden="true">
+      <div className={`force-dark ${styles.visual}`} aria-hidden="true">
         <img src={heroPhoto} alt="" className={styles.photo} />
         <div className={styles.visualOverlay} />
         <div className={styles.visualCopy}>
@@ -98,7 +101,11 @@ export default function LoginPage() {
         <div className={styles.panelInner}>
           <p className="eyebrow">Sign in</p>
           <h1 className={styles.title}>Welcome back.</h1>
-          <p className={styles.lede}>Use Parichay or your SAMALI ID to reach every application you have access to.</p>
+          <p className={styles.lede}>
+            {targetApp
+              ? `Sign in to continue to ${targetApp.name} — ${targetApp.fullName}.`
+              : 'Use Parichay or your SAMALI ID to reach every application you have access to.'}
+          </p>
 
           {formError && (
             <div className={styles.alert} role="alert">
@@ -106,7 +113,7 @@ export default function LoginPage() {
             </div>
           )}
 
-          <PillButton size="lg" block icon={arrowRight} onClick={onParichay}>
+          <PillButton size="lg" block icon="arrowRight" onClick={onParichay}>
             Continue with Parichay
           </PillButton>
           <p className={styles.parichayNote}>
