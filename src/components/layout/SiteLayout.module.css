@@ -1,0 +1,7 @@
+.shell {
+  position: relative;
+}
+
+.main:focus {
+  outline: none;
+}

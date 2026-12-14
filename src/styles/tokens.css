@@ -1,0 +1,69 @@
+/* Design tokens — sourced from Figma "Home v3 – Desktop 1440 (colour)" */
+:root {
+  /* Colour */
+  --color-bg: #0a0a0a;
+  --color-bg-utility: #000;
+  --color-bg-hero: #111;
+  --color-surface-inverse: #fff;
+  --color-text: #fff;
+  --color-text-strong: #ededed;
+  --color-text-secondary: #bdbdbd;
+  --color-text-muted: #8f8f8f;
+  --color-text-inverse: #0a0a0a;
+  --color-accent: #f0883e;
+  --color-hairline: #1f1f1f;
+  --color-border-header: rgb(255 255 255 / 0.12);
+  --color-divider-brand: rgb(255 255 255 / 0.2);
+  --color-border-subtle: rgb(255 255 255 / 0.25);
+  --color-border-control: rgb(255 255 255 / 0.3);
+  --color-border-strong: rgb(255 255 255 / 0.35);
+  --color-underline: rgb(255 255 255 / 0.5);
+  --color-overlay: rgb(0 0 0 / 0.5);
+
+  /* Forms (not in the homepage Figma; derived from the palette above) */
+  --color-surface-field: #141414;
+  --color-border-field: #2e2e2e;
+  --color-danger: #ff8a7a;
+  --color-danger-bg: rgb(255 138 122 / 0.08);
+
+  /* Typography */
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --font-devanagari: 'Noto Sans Devanagari', var(--font-sans);
+
+  /* Layout */
+  --page-max: 1440px;
+  --gutter: 120px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 200ms;
+}
+
+@media (max-width: 1200px) {
+  :root { --gutter: 64px; }
+}
+
+@media (max-width: 768px) {
+  :root { --gutter: 20px; }
+}
+
+/* High contrast mode (toggled from the utility bar) */
+:root[data-contrast='high'] {
+  --color-bg: #000;
+  --color-bg-hero: #000;
+  --color-text-secondary: #fff;
+  --color-text-muted: #e0e0e0;
+  --color-accent: #ffb070;
+  --color-hairline: #fff;
+  --color-border-header: #fff;
+  --color-border-subtle: #fff;
+  --color-border-control: #fff;
+  --color-border-strong: #fff;
+  --color-underline: #fff;
+  --color-overlay: rgb(0 0 0 / 0.75);
+  --color-surface-field: #000;
+  --color-border-field: #fff;
+  --color-danger: #ffb3a8;
+}

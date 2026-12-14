@@ -1,0 +1,25 @@
+.intro {
+  padding-top: 160px;
+  padding-bottom: 140px;
+}
+
+.statement {
+  max-width: 1040px;
+  font-size: clamp(1.75rem, 3.06vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--color-text-muted);
+}
+
+.statement strong {
+  font-weight: inherit;
+  color: var(--color-text);
+}
+
+@media (max-width: 768px) {
+  .intro {
+    padding-top: 96px;
+    padding-bottom: 80px;
+  }
+}

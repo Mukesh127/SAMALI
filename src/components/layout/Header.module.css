@@ -1,0 +1,72 @@
+.header {
+  position: relative;
+  z-index: 30;
+  border-bottom: 1px solid var(--color-border-header);
+  background: var(--color-bg);
+  transition: background 250ms var(--ease-out);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0 0 auto;
+  background: transparent;
+}
+
+.overlay.menuOpen {
+  background: var(--color-bg);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  transition: border-color var(--duration) var(--ease-out), background var(--duration) var(--ease-out);
+}
+
+.menu:hover {
+  border-color: var(--color-text);
+  background: rgb(255 255 255 / 0.06);
+}
+
+.menuOpen .menu {
+  background: var(--color-surface-inverse);
+  border-color: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+}
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms var(--ease-out);
+}
+
+.scrimVisible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+  .inner { height: 72px; }
+}

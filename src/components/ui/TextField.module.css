@@ -1,0 +1,96 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.control {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  height: 54px;
+  padding: 0 16px;
+  background: var(--color-surface-field);
+  border: 1px solid var(--color-border-field);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--color-text);
+  transition: border-color var(--duration) var(--ease-out), background var(--duration) var(--ease-out);
+}
+
+.input::placeholder {
+  color: #5c5c5c;
+}
+
+.input:hover {
+  border-color: var(--color-border-strong);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-text);
+  background: #181818;
+}
+
+.input:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-text);
+  -webkit-box-shadow: 0 0 0 100px var(--color-surface-field) inset;
+  caret-color: var(--color-text);
+}
+
+.control:has(.reveal) .input {
+  padding-right: 72px;
+}
+
+.reveal {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border-radius: 2px;
+  transition: color var(--duration) var(--ease-out);
+}
+
+.reveal:hover {
+  color: var(--color-text);
+}
+
+.hint,
+.error {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.hint {
+  color: var(--color-text-muted);
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+.invalid .input {
+  border-color: var(--color-danger);
+}

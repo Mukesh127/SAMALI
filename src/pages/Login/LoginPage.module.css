@@ -1,0 +1,242 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 80px;
+  padding-top: 56px;
+  padding-bottom: 120px;
+}
+
+/* ---------- Visual (left) ---------- */
+
+.visual {
+  position: relative;
+  min-height: 680px;
+  border-radius: 2px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 78% center; /* keep the North Block dome in frame */
+  z-index: -2;
+}
+
+.visualOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.1) 40%, rgb(10 10 10 / 0.95)),
+    var(--color-overlay);
+}
+
+.visualCopy {
+  position: absolute;
+  inset: auto 40px 40px;
+}
+
+.visualCopy :global(.eyebrow) {
+  color: var(--color-text-secondary);
+}
+
+.visualTitle {
+  margin-top: 20px;
+  font-size: clamp(2.5rem, 3.9vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.apps li {
+  padding: 6px 12px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Form panel (right) ---------- */
+
+.panel {
+  display: flex;
+  align-items: center;
+}
+
+.panelInner {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  margin-top: 16px;
+  font-size: clamp(2.5rem, 3.9vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  margin-top: 16px;
+  margin-bottom: 40px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.alert {
+  margin-bottom: 24px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-danger);
+  border-radius: 4px;
+  background: var(--color-danger-bg);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-danger);
+}
+
+.parichayNote {
+  margin-top: 12px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-block: 36px 28px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-hairline);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.submit {
+  height: 54px;
+  margin-top: 8px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text);
+  transition: background var(--duration) var(--ease-out), border-color var(--duration) var(--ease-out);
+}
+
+.submit:hover:not(:disabled) {
+  border-color: var(--color-text);
+  background: rgb(255 255 255 / 0.06);
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.devNote {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  color: var(--color-accent);
+}
+
+.inlineLink {
+  font-size: 0.8125rem;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-underline);
+  transition: border-color var(--duration) var(--ease-out);
+}
+
+.inlineLink:hover {
+  border-color: var(--color-text);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-hairline);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.footer .inlineLink {
+  font-size: inherit;
+}
+
+.statusLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-secondary);
+  transition: color var(--duration) var(--ease-out);
+}
+
+.statusLink:hover {
+  color: var(--color-text);
+}
+
+.note {
+  margin-top: 20px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.redirect {
+  padding-top: 160px;
+  padding-bottom: 200px;
+}
+
+.redirect .title {
+  margin-top: 16px;
+}
+
+@media (max-width: 1024px) {
+  .page {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding-top: 48px;
+    padding-bottom: 96px;
+  }
+
+  .visual {
+    display: none;
+  }
+}

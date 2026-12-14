@@ -1,0 +1,48 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+  font-weight: 500;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  transition: background var(--duration) var(--ease-out), transform var(--duration) var(--ease-out);
+}
+
+.pill:hover:not(:disabled) {
+  background: #e6e6e6;
+}
+
+.pill:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.pill:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.block {
+  width: 100%;
+  justify-content: center;
+}
+
+.md {
+  padding: 11px 22px;
+  font-size: 0.875rem;
+}
+
+.lg {
+  padding: 16px 26px;
+  font-size: 0.9375rem;
+}
+
+.icon {
+  flex-shrink: 0;
+  transition: transform var(--duration) var(--ease-out);
+}
+
+.pill:hover .icon {
+  transform: translateX(3px);
+}

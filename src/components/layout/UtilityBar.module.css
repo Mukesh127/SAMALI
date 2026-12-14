@@ -1,0 +1,53 @@
+.bar {
+  background: var(--color-bg-utility);
+  font-size: 0.75rem;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 9px;
+}
+
+.gov {
+  display: flex;
+  gap: 8px;
+  font-family: var(--font-devanagari);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.tool {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  transition: color var(--duration) var(--ease-out);
+}
+
+.tool:hover,
+.tool[aria-pressed='true'] {
+  color: var(--color-text-strong);
+}
+
+.fontControls {
+  display: flex;
+  gap: 8px;
+}
+
+.lang {
+  font-family: var(--font-devanagari);
+  color: var(--color-text-strong);
+}
+
+@media (max-width: 768px) {
+  .hideSm { display: none; }
+  .tools { gap: 16px; }
+  .gov span:not(:first-child) { display: none; }
+}
