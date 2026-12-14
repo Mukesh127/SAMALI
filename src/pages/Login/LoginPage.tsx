@@ -2,16 +2,9 @@ import { useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import PillButton from '../../components/ui/PillButton'
 import TextField from '../../components/ui/TextField'
-import Icon from '../../components/ui/Icon'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { applications } from '../../data/home'
-import {
-  AuthError,
-  isMockAuth,
-  isParichayConfigured,
-  signInWithSamaliId,
-  startParichayLogin,
-} from '../../services/auth'
+import { AuthError, signInWithSamaliId, startParichayLogin } from '../../services/auth'
 import heroPhoto from '../../assets/images/hero-north-block.jpg'
 import { PARICHAY_UNAVAILABLE } from './ParichayRedirect'
 import styles from './LoginPage.module.css'
@@ -82,30 +75,16 @@ export default function LoginPage() {
       <div className={`force-dark ${styles.visual}`} aria-hidden="true">
         <img src={heroPhoto} alt="" className={styles.photo} />
         <div className={styles.visualOverlay} />
-        <div className={styles.visualCopy}>
-          <p className="eyebrow">Ministry of Statistics &amp; Programme Implementation</p>
-          <p className={styles.visualTitle}>
-            One login.
-            <br />
-            Every office service.
-          </p>
-          <ul className={styles.apps}>
-            {applications.map((app) => (
-              <li key={app.slug}>{app.name}</li>
-            ))}
-          </ul>
-        </div>
+        <p className={styles.visualTitle}>
+          One login.
+          <br />
+          Every office service.
+        </p>
       </div>
 
       <div className={styles.panel}>
         <div className={styles.panelInner}>
-          <p className="eyebrow">Sign in</p>
-          <h1 className={styles.title}>Welcome back.</h1>
-          <p className={styles.lede}>
-            {targetApp
-              ? `Sign in to continue to ${targetApp.name} — ${targetApp.fullName}.`
-              : 'Use Parichay or your SAMALI ID to reach every application you have access to.'}
-          </p>
+          <h1 className={styles.title}>{targetApp ? `Sign in to ${targetApp.name}` : 'Sign in'}</h1>
 
           {formError && (
             <div className={styles.alert} role="alert">
@@ -116,13 +95,9 @@ export default function LoginPage() {
           <PillButton size="lg" block icon="arrowRight" onClick={onParichay}>
             Continue with Parichay
           </PillButton>
-          <p className={styles.parichayNote}>
-            Recommended for Government of India employees with a Parichay account.
-            {!isParichayConfigured && <span className={styles.devNote}> (Not configured in this environment.)</span>}
-          </p>
 
           <div className={styles.divider} role="separator">
-            <span>or use your SAMALI ID</span>
+            <span>or</span>
           </div>
 
           <form ref={formRef} className={styles.form} onSubmit={onSubmit} noValidate>
@@ -143,31 +118,19 @@ export default function LoginPage() {
               error={fieldErrors.password}
               onChange={() => fieldErrors.password && setFieldErrors((f) => ({ ...f, password: undefined }))}
               labelAside={
-                <Link to="/forgot-password" className={styles.inlineLink}>Forgot password?</Link>
+                <Link to="/forgot-password" className={styles.inlineLink}>Forgot?</Link>
               }
             />
 
             <button type="submit" className={styles.submit} disabled={submitting} aria-busy={submitting}>
               {submitting ? 'Signing in…' : 'Sign in'}
             </button>
-            {isMockAuth && (
-              <p className={styles.devNote}>Development mode: sign-in is mocked and any credentials work.</p>
-            )}
           </form>
 
-          <div className={styles.footer}>
-            <p>
-              New to SAMALI?{' '}
-              <Link to="/register" className={styles.inlineLink}>Register</Link>
-            </p>
-            <Link to="/registration-status" className={styles.statusLink}>
-              Check registration status
-              <Icon name="arrowUpRight" />
-            </Link>
-          </div>
-
-          <p className={styles.note}>
-            Access to each application is granted by the Super Admin, as per your designation.
+          <p className={styles.footer}>
+            New here? <Link to="/register" className={styles.inlineLink}>Register</Link>
+            <span aria-hidden="true">·</span>
+            <Link to="/registration-status" className={styles.inlineLink}>Check status</Link>
           </p>
         </div>
       </div>

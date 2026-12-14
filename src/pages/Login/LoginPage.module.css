@@ -36,37 +36,14 @@
     var(--color-overlay);
 }
 
-.visualCopy {
+.visualTitle {
   position: absolute;
   inset: auto 40px 40px;
-}
-
-.visualCopy :global(.eyebrow) {
-  color: var(--color-text-secondary);
-}
-
-.visualTitle {
-  margin-top: 20px;
+  color: var(--color-text);
   font-size: clamp(2.5rem, 3.9vw, 3.5rem);
   font-weight: 300;
   line-height: 1;
   letter-spacing: -0.03em;
-}
-
-.apps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 28px;
-}
-
-.apps li {
-  padding: 6px 12px;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-text-secondary);
 }
 
 /* ---------- Form panel (right) ---------- */
@@ -84,19 +61,11 @@
 }
 
 .title {
-  margin-top: 16px;
+  margin-bottom: 40px;
   font-size: clamp(2.5rem, 3.9vw, 3.5rem);
   font-weight: 300;
   line-height: 1;
   letter-spacing: -0.03em;
-}
-
-.lede {
-  margin-top: 16px;
-  margin-bottom: 40px;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--color-text-muted);
 }
 
 .alert {
@@ -110,18 +79,11 @@
   color: var(--color-danger);
 }
 
-.parichayNote {
-  margin-top: 12px;
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  color: var(--color-text-muted);
-}
-
 .divider {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-block: 36px 28px;
+  margin-block: 28px;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.08em;
@@ -165,13 +127,6 @@
   cursor: progress;
 }
 
-.devNote {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1.5;
-  color: var(--color-accent);
-}
-
 .inlineLink {
   font-size: 0.8125rem;
   color: var(--color-text);
@@ -185,38 +140,16 @@
 
 .footer {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 12px 24px;
-  margin-top: 40px;
-  padding-top: 24px;
-  border-top: 1px solid var(--color-hairline);
+  align-items: center;
+  gap: 8px;
+  margin-top: 32px;
   font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
 .footer .inlineLink {
   font-size: inherit;
-}
-
-.statusLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--color-text-secondary);
-  transition: color var(--duration) var(--ease-out);
-}
-
-.statusLink:hover {
-  color: var(--color-text);
-}
-
-.note {
-  margin-top: 20px;
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  color: var(--color-text-muted);
 }
 
 .redirect {
@@ -226,6 +159,7 @@
 
 .redirect .title {
   margin-top: 16px;
+  margin-bottom: 0;
 }
 
 @media (max-width: 1024px) {
