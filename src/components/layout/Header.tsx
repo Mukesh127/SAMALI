@@ -5,6 +5,7 @@ import Icon from '../ui/Icon'
 import Brand from './Brand'
 import MegaMenu from './MegaMenu'
 import { applications } from '../../data/home'
+import { hasSession } from '../../services/auth'
 import styles from './Header.module.css'
 
 const MENU_ID = 'mega-menu'
@@ -71,7 +72,11 @@ export default function Header({ overlay }: { overlay: boolean }) {
                 ))}
               </ul>
             </nav>
-            {!pathname.startsWith('/login') && <PillButton to="/login">Login</PillButton>}
+            {hasSession() ? (
+              <PillButton to="/dashboard">Dashboard</PillButton>
+            ) : (
+              !pathname.startsWith('/login') && <PillButton to="/login">Login</PillButton>
+            )}
             <button
               ref={toggleRef}
               type="button"

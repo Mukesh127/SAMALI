@@ -19,6 +19,11 @@
 }
 
 .pill:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pill[aria-busy='true'] {
   opacity: 0.6;
   cursor: progress;
 }
