@@ -12,7 +12,9 @@ const MENU_ID = 'mega-menu'
 
 export default function Header({ overlay }: { overlay: boolean }) {
   const { pathname, search } = useLocation()
-  const loginApp = pathname === '/login' ? new URLSearchParams(search).get('app') : null
+  // On /login, which product the sign-in is for; 'samali' when it's the portal itself
+  const loginApp = pathname === '/login' ? (new URLSearchParams(search).get('app') ?? 'samali') : null
+  const signedIn = hasSession()
   // Remember which route the menu was opened on, so navigating anywhere closes it
   const [openedOn, setOpenedOn] = useState<string | null>(null)
   const menuOpen = openedOn === pathname
@@ -57,11 +59,22 @@ export default function Header({ overlay }: { overlay: boolean }) {
           <div className={styles.actions}>
             <nav aria-label="Products" className={styles.products}>
               <ul>
+                {/* SAMALI itself: sign in for the dashboard */}
+                <li>
+                  <Link
+                    to={signedIn ? '/dashboard' : '/login'}
+                    title="SAMALI dashboard"
+                    aria-current={loginApp === 'samali' ? 'page' : undefined}
+                    className={`${styles.product} ${loginApp === 'samali' ? styles.productActive : ''}`}
+                  >
+                    SAMALI
+                  </Link>
+                </li>
                 {applications.map((app) => (
                   <li key={app.slug}>
                     {/* Every product needs a SAMALI sign-in first; login sends the user on to the app */}
                     <Link
-                      to={`/login?app=${app.slug}`}
+                      to={signedIn ? app.href : `/login?app=${app.slug}`}
                       title={app.fullName}
                       aria-current={loginApp === app.slug ? 'page' : undefined}
                       className={`${styles.product} ${loginApp === app.slug ? styles.productActive : ''}`}
@@ -72,10 +85,10 @@ export default function Header({ overlay }: { overlay: boolean }) {
                 ))}
               </ul>
             </nav>
-            {hasSession() ? (
+            {signedIn ? (
               <PillButton to="/dashboard">Dashboard</PillButton>
             ) : (
-              !pathname.startsWith('/login') && <PillButton to="/login">Login</PillButton>
+              !pathname.startsWith('/login') && <PillButton to="/login">Login to SAMALI</PillButton>
             )}
             <button
               ref={toggleRef}

@@ -1,69 +1,6 @@
 // Sample portal data, standing in for the SAMALI API until it is connected.
 
-export interface PortalUser {
-  username: string
-  fullName: string
-  role: 'Admin' | 'User'
-  designation: string
-  division: string
-  email: string
-  phone: string
-  landline: string
-  office: string
-  employment: {
-    transferCase: boolean
-    previousMinistry: string
-    dateOfJoining: string
-    joinedSamali: string
-  }
-  document?: { name: string; url?: string }
-}
-
-/** The fields a user can change themselves; the rest are set by the Super Admin */
-export type EditableProfile = Pick<PortalUser, 'fullName' | 'phone' | 'landline' | 'office'>
-
-export const currentUser: PortalUser = {
-  username: 'admin123',
-  fullName: 'Admin User',
-  role: 'Admin',
-  designation: 'Assistant',
-  division: 'Administration',
-  email: 'admin123[at]gov[dot]in',
-  phone: '8989888889',
-  landline: '',
-  office: 'Khurshid Lal Bhawan',
-  employment: {
-    transferCase: true,
-    previousMinistry: 'Ministry of Finance',
-    dateOfJoining: '2026-11-12',
-    joinedSamali: '2026-11-20',
-  },
-  document: { name: 'Transfer order.pdf' },
-}
-
 export type StatusTone = 'success' | 'warning' | 'danger' | 'neutral'
-
-export interface RequestStep {
-  label: string
-  /** When the step was reached; omitted while it is still to come */
-  at?: string
-}
-
-export const stiraLatestRequest = {
-  id: 'N/08DEC26/005',
-  item: 'A4 copier paper · 2 reams',
-  submittedAt: '2026-12-08T15:51:00+05:30',
-  /** The badge shows where the request is now, not the last step it passed */
-  status: { label: 'Awaiting disbursal', tone: 'warning' as StatusTone },
-  /** Usual days from approval to disbursal; longer waits are flagged */
-  disbursalTargetDays: 3,
-  href: '/apps/stira/requests',
-  steps: [
-    { label: 'Submitted', at: '2026-12-08T15:51:00+05:30' },
-    { label: 'Approved', at: '2026-12-08T17:12:00+05:30' },
-    { label: 'Disbursed' },
-  ] satisfies RequestStep[],
-}
 
 export interface ServiceRequest {
   app: string
@@ -88,13 +25,13 @@ export const otherRequests: ServiceRequest[] = [
     actionLabel: 'View booking',
   },
   {
-    app: 'MIDAS',
+    app: 'ARISE',
     kind: 'Latest asset request',
-    id: 'MDS-2026-0087',
-    title: 'Access request for digital application assets',
+    id: 'ARS-2026-0087',
+    title: 'Asset request · Laptop with docking station',
     at: '2026-12-02T15:30:00+05:30',
     status: { label: 'Approved', tone: 'success' },
-    href: '/apps/midas/assets',
+    href: '/apps/arise/assets',
     actionLabel: 'View request',
   },
 ]
@@ -109,11 +46,11 @@ export interface PortalNotification {
   href: string
 }
 
-export const sampleNotifications: PortalNotification[] = [
+const notificationSeed: PortalNotification[] = [
   {
     id: 'n3',
     app: 'STIRA',
-    text: 'Your item request N/08DEC26/005 was approved and is waiting for disbursal.',
+    text: 'Your item request N/08DEC26/005 was approved and will be issued shortly.',
     at: '2026-12-08T17:12:00+05:30',
     read: false,
     href: '/apps/stira/requests',
@@ -127,18 +64,28 @@ export const sampleNotifications: PortalNotification[] = [
     href: '/apps/milan/bookings',
   },
   {
+    id: 'n4',
+    app: 'STIRA',
+    text: 'Your return request R/12DEC26/003 was received and is waiting for approval.',
+    at: '2026-12-12T12:06:00+05:30',
+    read: false,
+    href: '/apps/stira/returns',
+  },
+  {
     id: 'n1',
-    app: 'MIDAS',
-    text: 'Access request MDS-2026-0087 for digital application assets was approved.',
+    app: 'ARISE',
+    text: 'Asset request ARS-2026-0087 (laptop with docking station) was approved.',
     at: '2026-12-02T16:05:00+05:30',
     read: true,
-    href: '/apps/midas/assets',
+    href: '/apps/arise/assets',
   },
 ]
 
+/** Newest first, as SAMALI lists them */
+export const sampleNotifications = () => [...notificationSeed].sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
+
 export interface ActivityEntry {
   id: number
-  username: string
   activity: string
   description: string
   app: string
@@ -172,12 +119,11 @@ function buildActivity(): ActivityEntry[] {
     } else if (i % 23 === 15) {
       activity = 'Request submitted'
       description = 'Asset access request submitted.'
-      app = 'MIDAS'
+      app = 'ARISE'
     }
 
     entries.push({
       id: 97 - i,
-      username: currentUser.username,
       activity,
       description,
       app,
@@ -201,6 +147,8 @@ const keyFmt = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-dig
 export const formatDate = (iso: string) => dateFmt.format(new Date(iso))
 /** 09 Dec 2026, 10:09 am */
 export const formatDateTime = (iso: string) => `${formatDate(iso)}, ${timeFmt.format(new Date(iso))}`
+/** 10:09 am */
+export const formatTime = (iso: string) => timeFmt.format(new Date(iso))
 /** 2026-12-09 in IST, comparable with <input type="date"> values */
 export const dateKey = (iso: string) => keyFmt.format(new Date(iso))
 

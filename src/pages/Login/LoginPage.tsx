@@ -4,10 +4,19 @@ import PillButton from '../../components/ui/PillButton'
 import TextField from '../../components/ui/TextField'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { applications } from '../../data/home'
-import { AuthError, signInWithSamaliId, startParichayLogin } from '../../services/auth'
+import { DEMO_PASSWORD, appsFor, userStore } from '../../data/users'
+import { AuthError, isMockAuth, sessionUsername, signInWithSamaliId, startParichayLogin } from '../../services/auth'
 import heroPhoto from '../../assets/images/hero-north-block.jpg'
 import { PARICHAY_UNAVAILABLE } from './ParichayRedirect'
+import { SESSION_TIMED_OUT } from '../../services/auth'
 import styles from './LoginPage.module.css'
+
+// Shown only while the SAMALI API isn't connected, so testers know which accounts exist
+const DEMO_ACCOUNTS = [
+  { username: 'user1234', role: 'User' },
+  { username: 'admin123', role: 'Admin' },
+  { username: 'super123', role: 'Super Admin' },
+]
 
 const PARICHAY_UNAVAILABLE_MESSAGE =
   'Parichay sign-in isn’t configured for this environment yet. Use your SAMALI ID for now.'
@@ -33,9 +42,13 @@ export default function LoginPage() {
   const targetApp = applications.find((a) => a.slug === appSlug)
   const formRef = useRef<HTMLFormElement>(null)
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
-  const arrivedWithoutParichay = useLocation().state?.notice === PARICHAY_UNAVAILABLE
+  const notice = useLocation().state?.notice
   const [formError, setFormError] = useState<string | null>(
-    arrivedWithoutParichay ? PARICHAY_UNAVAILABLE_MESSAGE : null,
+    notice === PARICHAY_UNAVAILABLE
+      ? PARICHAY_UNAVAILABLE_MESSAGE
+      : notice === SESSION_TIMED_OUT
+        ? 'You were signed out after 30 minutes without activity. Sign in again to continue.'
+        : null,
   )
   const [submitting, setSubmitting] = useState(false)
 
@@ -63,7 +76,10 @@ export default function LoginPage() {
     setSubmitting(true)
     try {
       await signInWithSamaliId({ samaliId: samaliId.trim(), password })
-      navigate(targetApp?.href ?? '/dashboard')
+      // Go straight to the product they came for, if their pay level gives them access to it
+      const user = userStore.get().find((u) => u.username === sessionUsername())
+      const allowed = targetApp && user && (appsFor(user) as string[]).includes(targetApp.name)
+      navigate(allowed ? targetApp.href : '/dashboard')
     } catch (err) {
       setFormError(err instanceof AuthError ? err.message : 'Something went wrong. Please try again.')
       setSubmitting(false)
@@ -84,7 +100,12 @@ export default function LoginPage() {
 
       <div className={styles.panel}>
         <div className={styles.panelInner}>
-          <h1 className={styles.title}>{targetApp ? `Sign in to ${targetApp.name}` : 'Sign in'}</h1>
+          <h1 className={styles.title}>Sign in to {targetApp ? targetApp.name : 'SAMALI'}</h1>
+          <p className={styles.subtitle}>
+            {targetApp
+              ? `${targetApp.name} opens with your SAMALI account.`
+              : 'One account for your dashboard and every application assigned to you.'}
+          </p>
 
           {formError && (
             <div className={styles.alert} role="alert">
@@ -126,6 +147,38 @@ export default function LoginPage() {
               {submitting ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
+
+          {isMockAuth && (
+            <div className={styles.demo}>
+              <p className={styles.demoTitle}>
+                Demo accounts · password <code>{DEMO_PASSWORD}</code>
+              </p>
+              <ul className={styles.demoList}>
+                {DEMO_ACCOUNTS.map((a) => (
+                  <li key={a.username}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const form = formRef.current
+                        if (!form) return
+                        const set = (name: string, value: string) => {
+                          const input = form.querySelector<HTMLInputElement>(`[name="${name}"]`)
+                          if (input) input.value = value
+                        }
+                        set('samaliId', a.username)
+                        set('password', DEMO_PASSWORD)
+                        setFieldErrors({})
+                        form.querySelector<HTMLButtonElement>('button[type="submit"]')?.focus()
+                      }}
+                    >
+                      <span className={styles.demoUser}>{a.username}</span>
+                      <span>{a.role}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <p className={styles.footer}>
             New here? <Link to="/register" className={styles.inlineLink}>Register</Link>

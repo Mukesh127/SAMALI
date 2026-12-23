@@ -5,6 +5,12 @@
   max-width: 920px;
 }
 
+.headActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .markAll {
   height: 40px;
   padding: 0 18px;
@@ -71,6 +77,34 @@
 
 .list li {
   border-bottom: 1px solid var(--color-hairline);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.row .item {
+  flex: 1;
+  min-width: 0;
+  margin-right: 0;
+}
+
+.delete {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  transition: color var(--duration) var(--ease-out), background var(--duration) var(--ease-out);
+}
+
+.delete:hover {
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
 }
 
 .item {

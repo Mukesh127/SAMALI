@@ -7,9 +7,11 @@ import TextAreaField from '../../components/ui/TextAreaField'
 import TextField from '../../components/ui/TextField'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { applications } from '../../data/home'
+import { submitFeedback, type FeedbackType } from '../../data/feedback'
+import { usePortal } from '../../components/layout/PortalLayout'
 import styles from './FeedbackPage.module.css'
 
-const TYPES = ['Suggestion', 'Problem', 'Appreciation']
+const TYPES: FeedbackType[] = ['Suggestion', 'Problem', 'Appreciation']
 const MAX = 1000
 
 interface FeedbackErrors {
@@ -19,6 +21,7 @@ interface FeedbackErrors {
 
 export default function FeedbackPage() {
   usePageTitle('Feedback')
+  const { user } = usePortal()
   const formRef = useRef<HTMLFormElement>(null)
   const [type, setType] = useState(TYPES[0])
   const [message, setMessage] = useState('')
@@ -42,6 +45,14 @@ export default function FeedbackPage() {
     setSending(true)
     // Stand-in for the feedback API
     await new Promise((r) => setTimeout(r, 600))
+    submitFeedback({
+      type,
+      app: String(data.get('app') ?? 'SAMALI'),
+      subject: String(data.get('subject') ?? '').trim(),
+      message: message.trim(),
+      username: user.username,
+      name: user.fullName,
+    })
     setSending(false)
     setSent(true)
     form.reset()
@@ -59,7 +70,7 @@ export default function FeedbackPage() {
       <Card title="Send feedback" className={styles.card}>
         {sent && (
           <div className={styles.sent} role="status">
-            <p>Thanks — your feedback has been sent to the SAMALI team.</p>
+            <p>Thanks — your feedback has been sent to the SAMALI admins.</p>
             <button type="button" onClick={() => setSent(false)}>Send another</button>
           </div>
         )}

@@ -1,40 +1,93 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate, useOutletContext } from 'react-router-dom'
 import Icon, { type IconName } from '../ui/Icon'
 import Brand from './Brand'
 import UtilityBar from './UtilityBar'
 import NotificationMenu from './NotificationMenu'
 import emblem from '../../assets/icons/emblem.svg'
-import { applications } from '../../data/home'
-import { currentUser, initials, sampleNotifications, type PortalNotification } from '../../data/dashboard'
-import { hasSession, signOut } from '../../services/auth'
+import { initials, type PortalNotification } from '../../data/dashboard'
+import { notificationStoreFor, useCurrentUser, type CurrentUser } from '../../data/session'
+import type { Role } from '../../data/users'
+import { SESSION_TIMED_OUT, SESSION_TIMEOUT_MS, hasSession, sessionExpired, signOut, touchSession } from '../../services/auth'
 import styles from './PortalLayout.module.css'
 
-const NAV: { to: string; label: string; icon: IconName }[] = [
+interface NavItem {
+  to: string
+  label: string
+  icon: IconName
+}
+
+const ACCOUNT_NAV: NavItem[] = [
   { to: '/dashboard', label: 'Dashboard', icon: 'grid' },
-  { to: '/dashboard/profile', label: 'Profile', icon: 'user' },
+  { to: '/dashboard/profile', label: 'Update profile', icon: 'user' },
   { to: '/dashboard/activity', label: 'Activity log', icon: 'history' },
   { to: '/dashboard/feedback', label: 'Feedback', icon: 'message' },
   { to: '/dashboard/notifications', label: 'Notifications', icon: 'bell' },
 ]
 
+const ADMIN_HOME = '/dashboard/admin'
+
+const ADMIN_NAV: NavItem[] = [{ to: ADMIN_HOME, label: 'Admin dashboard', icon: 'shield' }]
+
+const SUPER_ADMIN_NAV: NavItem[] = [
+  { to: ADMIN_HOME, label: 'Admin overview', icon: 'shield' },
+  { to: '/dashboard/admin/users', label: 'Manage users', icon: 'users' },
+  { to: '/dashboard/admin/account-lock', label: 'Account lock', icon: 'lock' },
+]
+
+const MASTER_NAV: NavItem[] = [
+  { to: '/dashboard/admin/designations', label: 'Designations', icon: 'layers' },
+  { to: '/dashboard/admin/offices', label: 'Office locations', icon: 'layers' },
+  { to: '/dashboard/admin/divisions', label: 'Divisions', icon: 'layers' },
+]
+
 const COLLAPSE_KEY = 'samali:sidebarCollapsed'
 
 interface PortalContext {
+  user: CurrentUser
   notifications: PortalNotification[]
   markRead: (id: string) => void
   markAllRead: () => void
+  removeNotification: (id: string) => void
+  clearNotifications: () => void
 }
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const usePortal = () => useOutletContext<PortalContext>()
 
 export default function PortalLayout() {
-  if (!hasSession()) return <Navigate to="/login" replace />
-  return <Portal />
+  const user = useCurrentUser()
+  // An expired session is treated as signed out; the next sign-in replaces it
+  if (user && sessionExpired()) return <Navigate to="/login" replace state={{ notice: SESSION_TIMED_OUT }} />
+  if (!user || !hasSession()) return <Navigate to="/login" replace />
+  return <Portal user={user} />
 }
 
-function Portal() {
+/** Keeps a page to the given roles; others land on their dashboard */
+export function RequireRole({ roles, children }: { roles: Role[]; children: ReactNode }) {
+  const { user } = usePortal()
+  return roles.includes(user.role) ? children : <Navigate to="/dashboard" replace />
+}
+
+function NavGroup({ items, label, collapsed, unread }: { items: NavItem[]; label: string; collapsed: boolean; unread?: number }) {
+  return (
+    <ul className={styles.navList} aria-label={label}>
+      {items.map(({ to, label, icon }) => (
+        <li key={to}>
+          <NavLink to={to} end className={styles.navLink} title={collapsed ? label : undefined}>
+            <Icon name={icon} size={18} />
+            <span className={styles.label}>{label}</span>
+            {to.endsWith('notifications') && unread !== undefined && unread > 0 && (
+              <span className={styles.count} aria-label={`${unread} unread`}>{unread}</span>
+            )}
+          </NavLink>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Portal({ user }: { user: CurrentUser }) {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const [collapsed, setCollapsed] = useState(() => {
@@ -45,7 +98,8 @@ function Portal() {
   const drawerOpen = drawerOn === pathname
   const menuRef = useRef<HTMLButtonElement>(null)
   const sidebarRef = useRef<HTMLElement>(null)
-  const [notifications, setNotifications] = useState(sampleNotifications)
+  const notificationStore = notificationStoreFor(user.username)
+  const notifications = notificationStore.use()
   const unread = notifications.filter((n) => !n.read).length
 
   const toggleCollapsed = () => {
@@ -76,11 +130,52 @@ function Portal() {
     navigate('/')
   }
 
-  const current = [...NAV].reverse().find((item) => pathname.startsWith(item.to))
+  // BR-05: sign out after 30 minutes without activity
+  useEffect(() => {
+    let lastTouch = 0
+    const onActivity = () => {
+      // Write at most every 15 seconds
+      if (Date.now() - lastTouch > 15_000) {
+        lastTouch = Date.now()
+        touchSession()
+      }
+    }
+    const checkExpiry = () => {
+      if (!sessionExpired()) return
+      signOut()
+      navigate('/login', { replace: true, state: { notice: SESSION_TIMED_OUT } })
+    }
+    // Returning to a tab left idle signs out straight away
+    const onVisible = () => document.visibilityState === 'visible' && checkExpiry()
+    const events = ['pointerdown', 'keydown', 'scroll'] as const
+    events.forEach((e) => window.addEventListener(e, onActivity, { passive: true }))
+    document.addEventListener('visibilitychange', onVisible)
+    const timer = window.setInterval(checkExpiry, Math.min(30_000, SESSION_TIMEOUT_MS))
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, onActivity))
+      document.removeEventListener('visibilitychange', onVisible)
+      window.clearInterval(timer)
+    }
+  }, [navigate])
+
+  const adminNav = user.isSuperAdmin ? SUPER_ADMIN_NAV : user.isAdmin ? ADMIN_NAV : []
+  const masterNav = user.isSuperAdmin ? MASTER_NAV : []
+  const allNav = [...ACCOUNT_NAV, ...adminNav, ...masterNav]
+  // The longest matching route names the page, e.g. /dashboard/admin/users → Manage users
+  const current = allNav
+    .filter((item) => pathname === item.to || pathname.startsWith(`${item.to}/`))
+    .sort((a, b) => b.to.length - a.to.length)[0]
+  const adminView = pathname.startsWith(ADMIN_HOME)
+  const roleLabel = user.isSuperAdmin ? 'Super Admin' : 'Admin'
+
+  const setNotifications = notificationStore.set
   const context: PortalContext = {
+    user,
     notifications,
     markRead: (id) => setNotifications((list) => list.map((n) => (n.id === id ? { ...n, read: true } : n))),
     markAllRead: () => setNotifications((list) => list.map((n) => ({ ...n, read: true }))),
+    removeNotification: (id) => setNotifications((list) => list.filter((n) => n.id !== id)),
+    clearNotifications: () => setNotifications([]),
   }
 
   const shellClasses = [styles.shell, collapsed && styles.collapsed, drawerOpen && styles.drawerOpen]
@@ -107,34 +202,37 @@ function Portal() {
           </div>
 
           <nav aria-label="Account">
-            <ul className={styles.navList}>
-              {NAV.map(({ to, label, icon }) => (
-                <li key={to}>
-                  <NavLink to={to} end className={styles.navLink} title={collapsed ? label : undefined}>
-                    <Icon name={icon} size={18} />
-                    <span className={styles.label}>{label}</span>
-                    {to.endsWith('notifications') && unread > 0 && (
-                      <span className={styles.count} aria-label={`${unread} unread`}>{unread}</span>
-                    )}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
+            <NavGroup items={ACCOUNT_NAV} label="Account" collapsed={collapsed} unread={unread} />
           </nav>
 
-          <nav aria-labelledby="services-label" className={styles.services}>
-            <p id="services-label" className={`eyebrow ${styles.groupLabel}`}>Services</p>
-            <ul className={styles.navList}>
-              {applications.map((app) => (
-                <li key={app.slug}>
-                  <Link to={app.href} className={styles.navLink} title={app.fullName}>
-                    <span className={styles.mark} aria-hidden="true">{app.name[0]}</span>
-                    <span className={styles.label}>{app.name}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {adminNav.length > 0 && (
+            <nav aria-labelledby="admin-label" className={styles.group}>
+              <p id="admin-label" className={`eyebrow ${styles.groupLabel}`}>{roleLabel}</p>
+              <NavGroup items={adminNav} label={roleLabel} collapsed={collapsed} />
+              {masterNav.length > 0 && (
+                <>
+                  <p className={`eyebrow ${styles.groupLabel} ${styles.subLabel}`}>Master data</p>
+                  <NavGroup items={masterNav} label="Master data" collapsed={collapsed} />
+                </>
+              )}
+            </nav>
+          )}
+
+          {user.applications.length > 0 && (
+            <nav aria-labelledby="services-label" className={styles.group}>
+              <p id="services-label" className={`eyebrow ${styles.groupLabel}`}>Services</p>
+              <ul className={styles.navList}>
+                {user.applications.map((app) => (
+                  <li key={app.slug}>
+                    <Link to={app.href} className={styles.navLink} title={app.fullName}>
+                      <span className={styles.mark} aria-hidden="true">{app.name[0]}</span>
+                      <span className={styles.label}>{app.name}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
           <button type="button" className={`${styles.navLink} ${styles.signOut}`} onClick={onSignOut} title={collapsed ? 'Sign out' : undefined}>
             <Icon name="logout" size={18} />
@@ -165,13 +263,28 @@ function Portal() {
               <span className={styles.crumbCurrent}>{current?.label ?? 'Dashboard'}</span>
             </p>
 
+            {(user.isAdmin || user.isSuperAdmin) && (
+              <nav className={styles.viewSwitch} aria-label="Dashboard view">
+                <Link to="/dashboard" aria-current={!adminView ? 'page' : undefined}>
+                  <Icon name="user" size={14} />
+                  User
+                </Link>
+                <Link to={ADMIN_HOME} aria-current={adminView ? 'page' : undefined}>
+                  <Icon name="shield" size={14} />
+                  {roleLabel}
+                </Link>
+              </nav>
+            )}
+
             <div className={styles.topActions}>
               <NotificationMenu {...context} />
               <Link to="/dashboard/profile" className={styles.user}>
-                <span className={styles.avatar} aria-hidden="true">{initials(currentUser.fullName)}</span>
+                <span className={styles.avatar} aria-hidden="true">
+                  {user.photo ? <img src={user.photo} alt="" /> : initials(user.fullName)}
+                </span>
                 <span className={styles.userText}>
-                  <span className={styles.userName}>{currentUser.fullName}</span>
-                  <span className={styles.userRole}>{currentUser.role}</span>
+                  <span className={styles.userName}>{user.fullName}</span>
+                  <span className={styles.userRole}>{user.role}</span>
                 </span>
               </Link>
             </div>

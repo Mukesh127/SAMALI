@@ -1,53 +1,34 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import Card from '../../components/portal/Card'
 import EmptyState from '../../components/portal/EmptyState'
 import PageHeader from '../../components/portal/PageHeader'
+import RequestList from '../../components/portal/RequestList'
 import SectionHead from '../../components/portal/SectionHead'
 import StatusBadge from '../../components/portal/StatusBadge'
 import Icon from '../../components/ui/Icon'
 import { usePortal } from '../../components/layout/PortalLayout'
 import { usePageTitle } from '../../hooks/usePageTitle'
-import { applications } from '../../data/home'
+import { activityLog, formatDateTime, otherRequests } from '../../data/dashboard'
 import {
-  activityLog,
-  currentUser,
-  formatDateTime,
-  otherRequests,
-  stiraLatestRequest,
-  type RequestStep,
-} from '../../data/dashboard'
+  STIRA_LINKS,
+  itemRequestRow,
+  myItemRequests,
+  myReturnRequests,
+  returnRequestRow,
+} from '../../data/stira'
+import { maskEmail } from '../../data/users'
 import styles from './DashboardPage.module.css'
 
 const DAY = 86_400_000
-const daysBetween = (from: string, to: string | number) =>
-  Math.max(0, Math.floor(((typeof to === 'number' ? to : Date.parse(to)) - Date.parse(from)) / DAY))
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
 
-// The first task of each application, e.g. "Raise a requisition" for STIRA
-const quickActions = applications.map((app) => ({ app: app.name, ...app.menuLinks[0] }))
-
-function Stepper({ steps }: { steps: RequestStep[] }) {
-  const currentIndex = steps.findIndex((s) => !s.at)
-  return (
-    <ol className={styles.stepper}>
-      {steps.map((step, i) => {
-        const state = step.at ? 'done' : i === currentIndex ? 'current' : 'todo'
-        return (
-          <li key={step.label} className={styles[state]}>
-            <span className={styles.stepDot} aria-hidden="true">
-              {state === 'done' && <Icon name="check" size={10} />}
-            </span>
-            <span className={styles.stepLabel}>
-              {step.label}
-              <span className="visually-hidden">{state === 'done' ? ', done' : state === 'current' ? ', in progress' : ''}</span>
-            </span>
-            {step.at && <span className={styles.stepAt}>{formatDateTime(step.at)}</span>}
-          </li>
-        )
-      })}
-    </ol>
-  )
+interface Tile {
+  count: number
+  label: string
+  hint: string
+  href: string
+  warn?: boolean
 }
 
 function RequestMeta({ id, at }: { id: string; at: string }) {
@@ -70,19 +51,15 @@ function CardAction({ to, children }: { to: string; children: string }) {
 
 export default function DashboardPage() {
   usePageTitle('Dashboard')
-  const { notifications, markRead } = usePortal()
+  const { user, notifications, markRead } = usePortal()
   const [now] = useState(() => Date.now())
-  const firstName = currentUser.fullName.split(' ')[0]
+  const firstName = user.fullName.split(' ')[0]
+  const can = (app: string) => (user.apps as string[]).includes(app)
 
-  const req = stiraLatestRequest
-  const approvedAt = req.steps[1].at
-  const approvalDays = approvedAt ? daysBetween(req.submittedAt, approvedAt) : 0
-  const waitingDays = approvedAt ? daysBetween(approvedAt, now) : 0
-  const overdue = waitingDays > req.disbursalTargetDays
-
+  const itemRows = myItemRequests(user.username).map((r) => itemRequestRow(r, now))
+  const returnRows = myReturnRequests(user.username).map((r) => returnRequestRow(r, now))
+  const services = otherRequests.filter((r) => can(r.app))
   const unread = notifications.filter((n) => !n.read).length
-  const pendingMeetings = otherRequests.filter((r) => r.app === 'MILAN' && r.status.tone === 'warning').length
-  const awaitingDisbursal = approvedAt && !req.steps[2].at ? 1 : 0
 
   // Activity is newest first, so the first successful login is the latest sign-in
   const lastSignIn = activityLog.find((a) => a.activity === 'Login' && a.status === 'Success')
@@ -90,15 +67,35 @@ export default function DashboardPage() {
     (a) => a.activity === 'Login' && a.status === 'Failed' && now - Date.parse(a.at) < 30 * DAY,
   )
 
-  const attention = [
-    {
-      count: awaitingDisbursal,
-      label: 'Awaiting disbursal',
-      hint: overdue ? `Waiting ${plural(waitingDays, 'day')}` : 'STIRA',
-      href: '#stira-heading',
-      warn: overdue,
-    },
-    { count: pendingMeetings, label: 'Meetings pending', hint: 'MILAN', href: '#other-heading' },
+  const itemsOverdue = itemRows.some((r) => r.waiting.overdue)
+  const returnsOverdue = returnRows.some((r) => r.waiting.overdue)
+  const appTiles: Tile[] = can('STIRA')
+    ? [
+        {
+          count: itemRows.length,
+          label: 'Active requisition',
+          hint: itemsOverdue ? 'Waiting longer than usual' : 'STIRA',
+          href: '#stira-heading',
+          warn: itemsOverdue,
+        },
+        {
+          count: returnRows.length,
+          label: 'Pending returns',
+          hint: returnsOverdue ? 'Waiting longer than usual' : 'STIRA',
+          href: '#stira-heading',
+          warn: returnsOverdue,
+        },
+      ]
+    : can('MILAN')
+      ? [{
+          count: services.filter((r) => r.app === 'MILAN' && r.status.tone === 'warning').length,
+          label: 'Meetings pending',
+          hint: 'MILAN',
+          href: '#other-heading',
+        }]
+      : []
+  const tiles: Tile[] = [
+    ...appTiles,
     { count: unread, label: 'Unread notifications', hint: 'All services', href: '/dashboard/notifications' },
     { count: failedSignIns.length, label: 'Failed sign-ins', hint: 'Last 30 days', href: '/dashboard/activity?status=Failed&period=30d', warn: failedSignIns.length > 0 },
   ]
@@ -109,17 +106,29 @@ export default function DashboardPage() {
         title={`Welcome, ${firstName}`}
         description={
           <>
-            {currentUser.designation} · {currentUser.division}
+            {user.designation?.fullName ?? 'Designation not set'} · {user.division?.short ?? 'Division not set'}
             <span aria-hidden="true"> · </span>
-            <span className={styles.mono}>{currentUser.email}</span>
+            <span className={styles.mono}>{maskEmail(user.email)}</span>
           </>
+        }
+        aside={
+          user.applications.length > 0 && (
+            <nav aria-label="Your applications" className={styles.apps}>
+              {user.applications.map((app) => (
+                <Link key={app.slug} to={app.href} className={styles.appChip} title={app.fullName}>
+                  <span className={styles.appMark} aria-hidden="true">{app.name[0]}</span>
+                  {app.name}
+                </Link>
+              ))}
+            </nav>
+          )
         }
       />
 
       <section aria-labelledby="attention-heading">
         <h2 id="attention-heading" className="visually-hidden">Needs your attention</h2>
-        <ul className={styles.attention}>
-          {attention.map((item) => {
+        <ul className={styles.attention} style={{ '--tiles': tiles.length } as CSSProperties}>
+          {tiles.map((item) => {
             const content = (
               <>
                 <span className={styles.attentionCount}>{item.count}</span>
@@ -143,72 +152,75 @@ export default function DashboardPage() {
 
       <section aria-labelledby="actions-heading">
         <SectionHead id="actions-heading" title="Quick actions" />
-        <ul className={styles.actions}>
-          {quickActions.map((action) => (
-            <li key={action.to}>
-              <Link to={action.to} className={styles.action}>
-                <span className={styles.actionApp}>{action.app}</span>
-                <span className={styles.actionLabel}>{action.label}</span>
-                <span className={styles.actionArrow} aria-hidden="true"><Icon name="arrowUpRight" /></span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {user.applications.length === 0 ? (
+          <EmptyState title="No applications yet" body="Ask the Super Admin to give you access to the applications you need." />
+        ) : (
+          <ul className={styles.actions}>
+            {user.applications.map((app) => (
+              <li key={app.slug}>
+                <Link to={app.menuLinks[0].to} className={styles.action}>
+                  <span className={styles.actionApp}>{app.name}</span>
+                  <span className={styles.actionLabel}>{app.menuLinks[0].label}</span>
+                  <span className={styles.actionArrow} aria-hidden="true"><Icon name="arrowUpRight" /></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
-      <section aria-labelledby="stira-heading" className={styles.anchor}>
-        <SectionHead id="stira-heading" title="STIRA requests" />
-        <div className={styles.grid}>
-          <Card
-            label="STIRA"
-            title="My latest item request"
-            aside={<StatusBadge tone={req.status.tone}>{req.status.label}</StatusBadge>}
-          >
-            <div>
-              <RequestMeta id={req.id} at={req.submittedAt} />
-              <p className={styles.requestTitle}>{req.item}</p>
-            </div>
-            <Stepper steps={req.steps} />
-            {approvedAt && (
-              <ul className={styles.chips}>
-                <li>{approvalDays === 0 ? 'Approved same day' : `Approved in ${plural(approvalDays, 'day')}`}</li>
-                <li className={overdue ? styles.chipWarn : undefined}>
-                  Waiting {plural(waitingDays, 'day')} for disbursal
-                  {overdue && ` · usually ${req.disbursalTargetDays}`}
-                </li>
-              </ul>
-            )}
-            <CardAction to={req.href}>Track request</CardAction>
-          </Card>
-
-          <Card label="STIRA" title="Return-eligible items">
-            <EmptyState
-              title="Nothing to return yet"
-              body="Items issued to you that can be returned will appear here."
-            />
-          </Card>
-        </div>
-      </section>
-
-      <section aria-labelledby="other-heading" className={styles.anchor}>
-        <SectionHead id="other-heading" title="Other services" />
-        <div className={styles.grid}>
-          {otherRequests.map((r) => (
+      {can('STIRA') && (
+        <section aria-labelledby="stira-heading" className={styles.anchor}>
+          <SectionHead id="stira-heading" title="STIRA · Pending activities" />
+          <div className={styles.grid}>
             <Card
-              key={r.id}
-              label={r.app}
-              title={r.kind}
-              aside={<StatusBadge tone={r.status.tone}>{r.status.label}</StatusBadge>}
+              label="STIRA"
+              title="My requisition"
+              aside={<Link to={STIRA_LINKS.myRequests} className={styles.viewAll}>View all</Link>}
             >
-              <div>
-                <RequestMeta id={r.id} at={r.at} />
-                <p className={styles.requestTitle}>{r.title}</p>
-              </div>
-              <CardAction to={r.href}>{r.actionLabel}</CardAction>
+              <RequestList
+                rows={itemRows}
+                emptyTitle="No active requisition"
+                emptyBody="Requests you raise in STIRA will appear here until they are issued."
+              />
+              <p className={styles.ruleNote}>You can have one active requisition at a time. It can be changed or cancelled until it’s approved.</p>
             </Card>
-          ))}
-        </div>
-      </section>
+            <Card
+              label="STIRA"
+              title="Return requests"
+              aside={<Link to={STIRA_LINKS.myReturns} className={styles.viewAll}>View all</Link>}
+            >
+              <RequestList
+                rows={returnRows}
+                emptyTitle="No pending returns"
+                emptyBody="Items you return through STIRA will appear here until they are accepted."
+              />
+            </Card>
+          </div>
+        </section>
+      )}
+
+      {services.length > 0 && (
+        <section aria-labelledby="other-heading" className={styles.anchor}>
+          <SectionHead id="other-heading" title="Other services" />
+          <div className={styles.grid}>
+            {services.map((r) => (
+              <Card
+                key={r.id}
+                label={r.app}
+                title={r.kind}
+                aside={<StatusBadge tone={r.status.tone}>{r.status.label}</StatusBadge>}
+              >
+                <div>
+                  <RequestMeta id={r.id} at={r.at} />
+                  <p className={styles.requestTitle}>{r.title}</p>
+                </div>
+                <CardAction to={r.href}>{r.actionLabel}</CardAction>
+              </Card>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className={styles.grid}>
         <section aria-labelledby="notifications-heading">

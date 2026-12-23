@@ -10,7 +10,7 @@ import { usePageTitle } from '../../hooks/usePageTitle'
 import { activityLog, dateKey, formatDateTime } from '../../data/dashboard'
 import styles from './ActivityPage.module.css'
 
-const APPS = ['SAMALI', 'STIRA', 'MILAN', 'MIDAS', 'AEBAS']
+const APPS = ['SAMALI', 'STIRA', 'MILAN', 'ARISE', 'AEBAS']
 const STATUSES = ['Success', 'Failed']
 const PERIODS = [
   { value: '', label: 'Any time' },

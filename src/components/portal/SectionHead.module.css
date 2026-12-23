@@ -8,6 +8,11 @@
   border-bottom: 1px solid var(--color-hairline);
 }
 
+.head h2 {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
 .head a {
   font-size: 0.8125rem;
   color: var(--color-text-secondary);

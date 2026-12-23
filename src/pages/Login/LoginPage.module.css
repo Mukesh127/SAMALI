@@ -61,7 +61,7 @@
 }
 
 .title {
-  margin-bottom: 40px;
+  margin-bottom: 14px;
   font-size: clamp(2.5rem, 3.9vw, 3.5rem);
   font-weight: 300;
   line-height: 1;
@@ -173,4 +173,61 @@
   .visual {
     display: none;
   }
+}
+
+.subtitle {
+  margin-bottom: 36px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Demo accounts (mock sign-in only) ---------- */
+
+.demo {
+  margin-top: 28px;
+  padding: 16px;
+  border: 1px dashed var(--color-border-subtle);
+  border-radius: 8px;
+}
+
+.demoTitle {
+  margin-bottom: 12px;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+.demoTitle code {
+  font-family: var(--font-mono);
+  color: var(--color-text);
+}
+
+.demoList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.demoList button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  transition: border-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
+}
+
+.demoList button:hover {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.demoUser {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-text);
 }

@@ -41,6 +41,72 @@
   font-size: 1.5rem;
   font-weight: 300;
   letter-spacing: 0.02em;
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photoActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: -12px;
+}
+
+.photoButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: border-color var(--duration) var(--ease-out), background var(--duration) var(--ease-out);
+}
+
+.photoButton:hover {
+  border-color: var(--color-text);
+  background: var(--color-hover-tint);
+}
+
+.photoHint {
+  flex-basis: 100%;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.photoActions [role='status'] {
+  flex-basis: 100%;
+}
+
+.photoActions [role='status']:empty {
+  display: none;
+}
+
+.photoError {
+  font-size: 0.875rem;
+  color: var(--color-danger);
+}
+
+.accessNote {
+  grid-column: 1 / -1;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--color-warning-bg);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-warning);
+}
+
+.accessNote strong {
+  font-weight: 600;
 }
 
 .name {
@@ -177,49 +243,6 @@
   color: var(--color-text-muted);
   opacity: 0.6;
   cursor: not-allowed;
-}
-
-/* ---------- Unsaved changes dialog ---------- */
-
-.dialog {
-  width: min(420px, calc(100vw - 40px));
-  margin: auto;
-  padding: 28px;
-  border: 1px solid var(--color-hairline);
-  border-radius: 12px;
-  background: var(--color-surface-card);
-  color: var(--color-text);
-  animation: dialogIn 220ms var(--ease-out);
-}
-
-.dialog::backdrop {
-  background: var(--color-scrim);
-}
-
-@keyframes dialogIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.98);
-  }
-}
-
-.dialogTitle {
-  font-size: 1.25rem;
-  font-weight: 400;
-}
-
-.dialogBody {
-  margin-top: 8px;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--color-text-secondary);
-}
-
-.dialogActions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  margin-top: 24px;
 }
 
 @media (max-width: 1100px) {

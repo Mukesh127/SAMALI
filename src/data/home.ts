@@ -1,7 +1,7 @@
 import heroNorthBlock from '../assets/images/hero-north-block.jpg'
 import stiraPhoto from '../assets/images/app-stira.jpg'
 import milanPhoto from '../assets/images/app-milan.jpg'
-import midasPhoto from '../assets/images/app-midas.jpg'
+import arisePhoto from '../assets/images/app-arise.jpg'
 import aebasPhoto from '../assets/images/app-aebas.jpg'
 
 export interface MenuLink {
@@ -44,15 +44,15 @@ export const applications: Application[] = [
     ],
   },
   {
-    slug: 'midas',
-    name: 'MIDAS',
-    fullName: 'Management Interface for Information on Digital Application Assets and Systems',
-    image: midasPhoto,
-    href: '/apps/midas',
+    slug: 'arise',
+    name: 'ARISE',
+    fullName: 'Digital Asset Management System',
+    image: arisePhoto,
+    href: '/apps/arise',
     menuLinks: [
-      { label: 'Request a system', to: '/apps/midas/request' },
-      { label: 'Track installation', to: '/apps/midas/installation' },
-      { label: 'My assigned assets', to: '/apps/midas/assets' },
+      { label: 'Request an asset', to: '/apps/arise/request' },
+      { label: 'My allocated assets', to: '/apps/arise/assets' },
+      { label: 'Surrender & Exit NOC', to: '/apps/arise/exit-noc' },
     ],
   },
   {
@@ -112,7 +112,7 @@ const appSlide = (app: Application, body: string, emphasis: string): ContentSlid
   cta: { label: `Open ${app.name}`, to: app.href },
 })
 
-const [stira, milan, midas, aebas] = applications
+const [stira, milan, arise, aebas] = applications
 
 const allHeroSlides: HeroSlide[] = [
   {
@@ -136,8 +136,8 @@ const allHeroSlides: HeroSlide[] = [
     'book a room for a physical or hybrid meeting and manage your bookings.',
   ),
   appSlide(
-    midas,
-    'is the Management Interface for Information on Digital Application Assets and Systems',
+    arise,
+    'handles asset requests, approvals, allocation, surrender and Exit NOC',
     'every system tracked, from hardware and network to security setup.',
   ),
   appSlide(

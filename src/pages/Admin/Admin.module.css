@@ -1,0 +1,459 @@
+/* Shared by the Admin and Super Admin pages */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  align-items: start;
+}
+
+/* ---------- Stat tiles ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--color-hairline);
+  border-radius: 10px;
+  background: var(--color-surface-card);
+  overflow: hidden;
+}
+
+.stats li + li {
+  border-left: 1px solid var(--color-hairline);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 22px 24px;
+  transition: background var(--duration) var(--ease-out);
+}
+
+a.stat:hover {
+  background: var(--color-hover-tint);
+}
+
+.statValue {
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.statHint {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.statWarn .statValue,
+.statWarn .statHint {
+  color: var(--color-warning);
+}
+
+/* ---------- Bits ---------- */
+
+.countBadge {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-warning-bg);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-warning);
+  white-space: nowrap;
+}
+
+.cardLinks {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.textLink {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--color-underline);
+  transition: border-color var(--duration) var(--ease-out);
+}
+
+.textLink:hover {
+  border-color: var(--color-text);
+}
+
+.more {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color var(--duration) var(--ease-out), background var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
+}
+
+.ghost:hover:not(:disabled) {
+  border-color: var(--color-text);
+  background: var(--color-hover-tint);
+}
+
+.ghost:disabled {
+  color: var(--color-text-muted);
+  border-color: var(--color-hairline);
+  cursor: not-allowed;
+}
+
+.danger:hover:not(:disabled) {
+  border-color: var(--color-danger);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.rowActions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.strong {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+/* ---------- Definition lists ---------- */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px 20px;
+}
+
+.facts div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.facts dt {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.facts dd {
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Registration requests ---------- */
+
+.requests {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.request {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px 22px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 10px;
+  background: var(--color-surface-card);
+}
+
+.requestHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.initials {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.personName {
+  font-weight: 600;
+}
+
+.personMeta {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Forms in dialogs ---------- */
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+
+.form .wide {
+  grid-column: 1 / -1;
+}
+
+.form input:not([type='checkbox']),
+.form select {
+  height: 46px;
+  font-size: 0.9375rem;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent);
+}
+
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+}
+
+.fieldset legend {
+  margin-bottom: 10px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+
+.note {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.status {
+  font-size: 0.875rem;
+  color: var(--color-success);
+}
+
+.status:empty {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats li:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .stats li:nth-child(n + 3) {
+    border-top: 1px solid var(--color-hairline);
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stat {
+    padding: 16px;
+  }
+
+  .statValue {
+    font-size: 2rem;
+  }
+}
+
+/* In-page links land below the sticky top bar */
+.page [id] {
+  scroll-margin-top: 96px;
+}
+
+/* ---------- Stat rows that wrap cleanly (hairlines drawn by the gap) ---------- */
+
+.stats.statsGap {
+  gap: 1px;
+  background: var(--color-hairline);
+}
+
+.stats.statsGap li {
+  display: flex;
+  border: 0;
+  background: var(--color-surface-card);
+}
+
+.stats.statsGap li > * {
+  flex: 1;
+}
+
+.stats.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stats.snapshot {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  /* Users two to a row, master data three to a row */
+  .stats.snapshot {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .stats.snapshot li {
+    grid-column: span 2;
+  }
+
+  .stats.snapshot li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 560px) {
+  .stats.three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stats.snapshot .statValue {
+    font-size: 1.625rem;
+  }
+
+  .stats.snapshot .stat {
+    padding: 14px 12px;
+  }
+}
+
+/* ---------- Submitted feedback ---------- */
+
+.feedbackBar {
+  margin-bottom: 16px;
+}
+
+.feedbackList {
+  display: flex;
+  flex-direction: column;
+}
+
+.feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 0;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.feedback:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.feedbackHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.feedbackSubject {
+  font-weight: 600;
+}
+
+.feedbackMessage {
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.feedbackFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.feedbackMore {
+  margin-top: 12px;
+  align-self: flex-start;
+}

@@ -8,9 +8,9 @@
 
 .title {
   font-size: clamp(1.75rem, 2.6vw, 2.25rem);
-  font-weight: 300;
+  font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
 }
 
 .description {
