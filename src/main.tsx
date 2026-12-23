@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/geist'
+import '@fontsource-variable/figtree'
 import '@fontsource-variable/geist-mono'
 import '@fontsource/noto-sans-devanagari/400.css'
 import './styles/tokens.css'

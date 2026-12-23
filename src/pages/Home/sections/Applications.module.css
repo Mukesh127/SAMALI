@@ -52,7 +52,7 @@
 
 .name {
   font-size: clamp(3rem, 5.56vw, 5rem);
-  font-weight: 300;
+  font-weight: 380;
   line-height: 1;
   letter-spacing: -0.025em;
   color: var(--color-text);
@@ -71,7 +71,7 @@
   align-items: center;
   gap: 12px;
   flex-shrink: 0;
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--color-text-secondary);
 }
 
@@ -174,7 +174,7 @@
 
   .fullName {
     margin-top: 10px;
-    font-size: 1rem;
+    font-size: 1.0625rem;
   }
 
   .open {

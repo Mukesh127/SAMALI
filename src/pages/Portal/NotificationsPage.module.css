@@ -16,7 +16,7 @@
   padding: 0 18px;
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-pill);
-  font-size: 0.875rem;
+  font-size: 1rem;
   transition: border-color var(--duration) var(--ease-out), background var(--duration) var(--ease-out);
 }
 
@@ -49,7 +49,7 @@
   height: 34px;
   padding: 0 14px;
   border-radius: var(--radius-pill);
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--color-text-secondary);
   transition: background var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
 }
@@ -65,7 +65,7 @@
 
 .tabCount {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   opacity: 0.7;
 }
 
@@ -145,11 +145,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  letter-spacing: normal;
   color: var(--color-text-muted);
+  font-weight: 500;
 }
 
 .app {
@@ -157,7 +157,7 @@
 }
 
 .text {
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.5;
   color: var(--color-text-secondary);
 }

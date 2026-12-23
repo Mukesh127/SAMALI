@@ -50,16 +50,16 @@ a.stat:hover {
 }
 
 .statLabel {
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   font-weight: 500;
 }
 
 .statHint {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  letter-spacing: normal;
   color: var(--color-text-muted);
+  font-weight: 500;
 }
 
 .statWarn .statValue,
@@ -74,7 +74,7 @@ a.stat:hover {
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   background: var(--color-warning-bg);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--color-warning);
   white-space: nowrap;
@@ -88,7 +88,7 @@ a.stat:hover {
 
 .textLink {
   flex-shrink: 0;
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 500;
   border-bottom: 1px solid var(--color-underline);
   transition: border-color var(--duration) var(--ease-out);
@@ -99,7 +99,7 @@ a.stat:hover {
 }
 
 .more {
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--color-text-secondary);
 }
 
@@ -112,7 +112,7 @@ a.stat:hover {
   padding: 0 14px;
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-pill);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   white-space: nowrap;
   transition: border-color var(--duration) var(--ease-out), background var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
@@ -149,7 +149,7 @@ a.stat:hover {
 
 .mono {
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
 }
 
 .muted {
@@ -172,15 +172,15 @@ a.stat:hover {
 }
 
 .facts dt {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  letter-spacing: normal;
   color: var(--color-text-muted);
+  font-weight: 500;
 }
 
 .facts dd {
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   overflow-wrap: anywhere;
 }
 
@@ -226,7 +226,7 @@ a.stat:hover {
   border-radius: 50%;
   background: var(--color-surface-inverse);
   color: var(--color-text-inverse);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 500;
 }
 
@@ -235,7 +235,7 @@ a.stat:hover {
 }
 
 .personMeta {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--color-text-secondary);
   overflow-wrap: anywhere;
 }
@@ -255,14 +255,14 @@ a.stat:hover {
 .form input:not([type='checkbox']),
 .form select {
   height: 46px;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
 }
 
 .check {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   cursor: pointer;
 }
 
@@ -282,7 +282,7 @@ a.stat:hover {
 
 .fieldset legend {
   margin-bottom: 10px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--color-text-secondary);
 }
@@ -294,13 +294,13 @@ a.stat:hover {
 }
 
 .note {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--color-text-muted);
 }
 
 .status {
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--color-success);
 }
 

@@ -5,12 +5,12 @@
 }
 
 .total {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  letter-spacing: normal;
   color: var(--color-text-muted);
   white-space: nowrap;
+  font-weight: 500;
 }
 
 /* ---------- Filters ---------- */
@@ -40,7 +40,7 @@
 .filters input,
 .filters select {
   height: 46px;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
 }
 
 .clear {
@@ -48,7 +48,7 @@
   padding: 0 20px;
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-pill);
-  font-size: 0.875rem;
+  font-size: 1rem;
   white-space: nowrap;
   transition: border-color var(--duration) var(--ease-out), background var(--duration) var(--ease-out);
 }
@@ -76,18 +76,17 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 
 .table th {
   padding: 14px 18px;
   border-bottom: 1px solid var(--color-hairline);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
   font-weight: 400;
-  letter-spacing: 0.08em;
+  letter-spacing: normal;
   text-align: left;
-  text-transform: uppercase;
   color: var(--color-text-muted);
   white-space: nowrap;
 }
@@ -124,7 +123,7 @@
 .description {
   display: block;
   margin-top: 3px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--color-text-muted);
 }
 
@@ -136,7 +135,7 @@
 .date,
 .ip {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   white-space: nowrap;
 }
 
@@ -147,7 +146,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 12px 28px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--color-text-muted);
 }
 
@@ -274,7 +273,7 @@
   .table td.app {
     grid-column: 2;
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
     color: var(--color-text-muted) !important;
   }
 
@@ -286,7 +285,7 @@
 
   .table td.date,
   .table td.ip {
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
     color: var(--color-text-muted);
   }
 

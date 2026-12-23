@@ -19,14 +19,14 @@
 
 .title {
   font-size: clamp(2.5rem, 3.9vw, 3.5rem);
-  font-weight: 300;
+  font-weight: 380;
   line-height: 1;
   letter-spacing: -0.03em;
 }
 
 .lede {
   margin-top: -12px;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   color: var(--color-text-secondary);
 }
 
@@ -41,13 +41,13 @@
   gap: 16px;
   padding: 14px 0;
   border-bottom: 1px solid var(--color-hairline);
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   line-height: 1.45;
 }
 
 .steps span {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
   padding-top: 2px;
 }
@@ -62,7 +62,7 @@
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 
 .rules dt {
@@ -93,7 +93,7 @@
   border: 1px solid var(--color-border-field);
   border-radius: 4px;
   background: var(--color-surface-field);
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   cursor: pointer;
 }
 
@@ -117,7 +117,7 @@
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   background: var(--color-hover-tint);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--color-text-secondary);
   transition: background var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
 }
@@ -142,7 +142,7 @@
 }
 
 .uploadLabel {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--color-text-secondary);
 }
@@ -170,12 +170,12 @@
   flex-direction: column;
   gap: 2px;
   min-width: 0;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   overflow-wrap: anywhere;
 }
 
 .uploadHint {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--color-text-muted);
 }
 
@@ -184,7 +184,7 @@
 }
 
 .error {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--color-danger);
 }
 
@@ -194,7 +194,7 @@
   justify-content: center;
   gap: 8px;
   margin-top: 20px;
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--color-text-muted);
 }
 
@@ -218,7 +218,7 @@
   border: 1px solid var(--color-hairline);
   border-radius: 10px;
   background: var(--color-surface-card);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.55;
   color: var(--color-text-secondary);
 }
@@ -254,7 +254,7 @@
 
 .mono {
   font-family: var(--font-mono);
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
 }
 
 @media (max-width: 1024px) {

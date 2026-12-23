@@ -39,7 +39,7 @@
   background: var(--color-surface-inverse);
   color: var(--color-text-inverse);
   font-size: 1.5rem;
-  font-weight: 300;
+  font-weight: 380;
   letter-spacing: 0.02em;
   overflow: hidden;
 }
@@ -66,7 +66,7 @@
   padding: 0 14px;
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-pill);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   transition: border-color var(--duration) var(--ease-out), background var(--duration) var(--ease-out);
 }
@@ -78,7 +78,7 @@
 
 .photoHint {
   flex-basis: 100%;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
@@ -91,7 +91,7 @@
 }
 
 .photoError {
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--color-danger);
 }
 
@@ -100,7 +100,7 @@
   padding: 12px 14px;
   border-radius: 8px;
   background: var(--color-warning-bg);
-  font-size: 0.875rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--color-warning);
 }
@@ -124,15 +124,15 @@
 }
 
 .facts dt {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  letter-spacing: normal;
   color: var(--color-text-muted);
+  font-weight: 500;
 }
 
 .facts dd {
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   overflow-wrap: anywhere;
 }
 
@@ -167,7 +167,7 @@
 .docName {
   flex: 1;
   min-width: 0;
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--color-text);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -218,7 +218,7 @@
 .saved,
 .unsaved {
   margin-right: auto;
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--color-success);
 }
 
@@ -229,7 +229,7 @@
 .reset {
   padding: 11px 18px;
   border-radius: var(--radius-pill);
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--color-text-secondary);
   transition: color var(--duration) var(--ease-out), background var(--duration) var(--ease-out);
 }

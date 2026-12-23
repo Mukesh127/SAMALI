@@ -41,7 +41,7 @@
   inset: auto 40px 40px;
   color: var(--color-text);
   font-size: clamp(2.5rem, 3.9vw, 3.5rem);
-  font-weight: 300;
+  font-weight: 380;
   line-height: 1;
   letter-spacing: -0.03em;
 }
@@ -63,7 +63,7 @@
 .title {
   margin-bottom: 14px;
   font-size: clamp(2.5rem, 3.9vw, 3.5rem);
-  font-weight: 300;
+  font-weight: 380;
   line-height: 1;
   letter-spacing: -0.03em;
 }
@@ -74,7 +74,7 @@
   border: 1px solid var(--color-danger);
   border-radius: 4px;
   background: var(--color-danger-bg);
-  font-size: 0.875rem;
+  font-size: 1rem;
   line-height: 1.45;
   color: var(--color-danger);
 }
@@ -84,12 +84,12 @@
   align-items: center;
   gap: 16px;
   margin-block: 28px;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  letter-spacing: normal;
   color: var(--color-text-muted);
   white-space: nowrap;
+  font-weight: 500;
 }
 
 .divider::before,
@@ -111,7 +111,7 @@
   margin-top: 8px;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   font-weight: 500;
   color: var(--color-text);
   transition: background var(--duration) var(--ease-out), border-color var(--duration) var(--ease-out);
@@ -128,7 +128,7 @@
 }
 
 .inlineLink {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--color-text);
   border-bottom: 1px solid var(--color-underline);
   transition: border-color var(--duration) var(--ease-out);
@@ -144,7 +144,7 @@
   align-items: center;
   gap: 8px;
   margin-top: 32px;
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--color-text-muted);
 }
 
@@ -177,7 +177,7 @@
 
 .subtitle {
   margin-bottom: 36px;
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.5;
   color: var(--color-text-secondary);
 }
@@ -193,7 +193,7 @@
 
 .demoTitle {
   margin-bottom: 12px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--color-text-secondary);
 }
 
@@ -216,7 +216,7 @@
   padding: 0 12px;
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-pill);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--color-text-secondary);
   transition: border-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
 }
@@ -228,6 +228,6 @@
 
 .demoUser {
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--color-text);
 }

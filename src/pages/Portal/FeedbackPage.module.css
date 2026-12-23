@@ -24,7 +24,7 @@
 
 .types legend {
   margin-bottom: 10px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--color-text-secondary);
 }
@@ -42,7 +42,7 @@
   padding: 0 18px;
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-pill);
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--color-text-secondary);
   cursor: pointer;
   transition: border-color var(--duration) var(--ease-out), background var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
@@ -79,11 +79,11 @@
   border-radius: 8px;
   background: var(--color-success-bg);
   color: var(--color-success);
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
 }
 
 .sent button {
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--color-text);
   border-bottom: 1px solid var(--color-underline);
 }

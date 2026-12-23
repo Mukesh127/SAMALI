@@ -137,7 +137,7 @@
 
 .statement {
   font-size: clamp(1.75rem, 3.06vw, 2.75rem);
-  font-weight: 300;
+  font-weight: 380;
   line-height: 1.22;
   letter-spacing: -0.015em;
   color: var(--color-text-secondary);

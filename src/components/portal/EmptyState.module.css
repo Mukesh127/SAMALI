@@ -13,13 +13,13 @@
 }
 
 .title {
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   color: var(--color-text);
 }
 
 .body {
   max-width: 320px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--color-text-muted);
 }

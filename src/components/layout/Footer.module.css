@@ -22,7 +22,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px 28px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
 }
 
 .link {
@@ -35,13 +35,13 @@
 }
 
 .copyright {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
 .meta {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   color: var(--color-text-muted);
   white-space: nowrap;
 }
