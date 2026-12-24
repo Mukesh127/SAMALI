@@ -10,8 +10,8 @@ export interface Column<T> {
   /** Makes the column sortable */
   sortValue?: (row: T) => string | number
   className?: string
-  /** Right-aligned, e.g. an Edit button */
-  align?: 'end'
+  /** end: right-aligned and full width on phones, e.g. an Edit button. num: a right-aligned figure */
+  align?: 'end' | 'num'
 }
 
 interface DataTableProps<T> {
@@ -112,7 +112,7 @@ export default function DataTable<T>({
                     <th
                       key={c.key}
                       scope="col"
-                      className={c.align === 'end' ? styles.end : undefined}
+                      className={c.align ? styles[c.align] : undefined}
                       aria-sort={dir ? (dir === 'asc' ? 'ascending' : 'descending') : undefined}
                     >
                       {c.sortValue ? (
@@ -137,7 +137,7 @@ export default function DataTable<T>({
                     <td
                       key={c.key}
                       data-label={c.label}
-                      className={[c.className, c.align === 'end' && styles.end].filter(Boolean).join(' ') || undefined}
+                      className={[c.className, c.align && styles[c.align]].filter(Boolean).join(' ') || undefined}
                     >
                       {c.render(row)}
                     </td>

@@ -253,8 +253,8 @@
     font-size: 0.8125rem;
     letter-spacing: normal;
     color: var(--color-text-muted);
-  font-weight: 500;
-}
+    font-weight: 500;
+  }
 
   /* The first column is the row's name and spans the card */
   .table td:first-child {
@@ -279,5 +279,21 @@
     width: 100%;
     justify-content: space-between;
     margin-left: 0;
+  }
+}
+
+/* Figures line up on the right; on phones they keep their label like any cell */
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th.num .sort {
+  margin-left: auto;
+}
+
+@media (max-width: 720px) {
+  .table .num {
+    text-align: left;
   }
 }

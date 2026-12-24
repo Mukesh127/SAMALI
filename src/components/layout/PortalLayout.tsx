@@ -41,6 +41,26 @@ const MASTER_NAV: NavItem[] = [
   { to: '/dashboard/admin/divisions', label: 'Divisions', icon: 'layers' },
 ]
 
+/* STIRA runs inside the same shell, with its own menu */
+const STIRA_HOME = '/apps/stira'
+const STIRA_ADMIN = '/apps/stira/admin'
+
+const STIRA_NAV: NavItem[] = [
+  { to: STIRA_HOME, label: 'My dashboard', icon: 'grid' },
+  { to: '/apps/stira/requisition', label: 'Raise a requisition', icon: 'plus' },
+  { to: '/apps/stira/return', label: 'Return an item', icon: 'upload' },
+  { to: '/apps/stira/requests', label: 'Track my requests', icon: 'history' },
+]
+
+const STIRA_ADMIN_NAV: NavItem[] = [
+  { to: STIRA_ADMIN, label: 'Admin dashboard', icon: 'shield' },
+  { to: '/apps/stira/approvals', label: 'Item approvals', icon: 'check' },
+  { to: '/apps/stira/return-approvals', label: 'Return approvals', icon: 'check' },
+  { to: '/apps/stira/issue', label: 'Issue items', icon: 'upload' },
+  { to: '/apps/stira/stock', label: 'Stock', icon: 'layers' },
+  { to: '/apps/stira/reports', label: 'Reports', icon: 'file' },
+]
+
 const COLLAPSE_KEY = 'samali:sidebarCollapsed'
 
 interface PortalContext {
@@ -61,6 +81,12 @@ export default function PortalLayout() {
   if (user && sessionExpired()) return <Navigate to="/login" replace state={{ notice: SESSION_TIMED_OUT }} />
   if (!user || !hasSession()) return <Navigate to="/login" replace />
   return <Portal user={user} />
+}
+
+/** Route element keeping an application's pages to people with access to it */
+export function RequireApp({ app }: { app: CurrentUser['apps'][number] }) {
+  const context = usePortal()
+  return context.user.apps.includes(app) ? <Outlet context={context} /> : <Navigate to="/dashboard" replace />
 }
 
 /** Keeps a page to the given roles; others land on their dashboard */
@@ -158,15 +184,23 @@ function Portal({ user }: { user: CurrentUser }) {
     }
   }, [navigate])
 
-  const adminNav = user.isSuperAdmin ? SUPER_ADMIN_NAV : user.isAdmin ? ADMIN_NAV : []
-  const masterNav = user.isSuperAdmin ? MASTER_NAV : []
-  const allNav = [...ACCOUNT_NAV, ...adminNav, ...masterNav]
+  const inStira = pathname === STIRA_HOME || pathname.startsWith(`${STIRA_HOME}/`)
+  // MILAN, ARISE and AEBAS aren't built yet: the crumb names the app
+  const otherApp = inStira ? undefined : /^\/apps\/([a-z]+)/.exec(pathname)?.[1]?.toUpperCase()
+  const isStaff = user.isAdmin || user.isSuperAdmin
+  const adminNav = inStira ? (isStaff ? STIRA_ADMIN_NAV : []) : user.isSuperAdmin ? SUPER_ADMIN_NAV : user.isAdmin ? ADMIN_NAV : []
+  const masterNav = user.isSuperAdmin && !inStira ? MASTER_NAV : []
+  const mainNav = inStira ? STIRA_NAV : ACCOUNT_NAV
+  const allNav = [...mainNav, ...adminNav, ...masterNav]
   // The longest matching route names the page, e.g. /dashboard/admin/users → Manage users
   const current = allNav
     .filter((item) => pathname === item.to || pathname.startsWith(`${item.to}/`))
     .sort((a, b) => b.to.length - a.to.length)[0]
-  const adminView = pathname.startsWith(ADMIN_HOME)
-  const roleLabel = user.isSuperAdmin ? 'Super Admin' : 'Admin'
+  const adminHome = inStira ? STIRA_ADMIN : ADMIN_HOME
+  const userHome = inStira ? STIRA_HOME : '/dashboard'
+  const adminView = inStira ? adminNav.some((n) => pathname.startsWith(n.to)) : pathname.startsWith(ADMIN_HOME)
+  // In STIRA the Admin approves and the Super Admin reviews
+  const roleLabel = inStira ? (user.isSuperAdmin ? 'Reviewer' : 'Admin') : user.isSuperAdmin ? 'Super Admin' : 'Admin'
 
   const setNotifications = notificationStore.set
   const context: PortalContext = {
@@ -201,13 +235,28 @@ function Portal({ user }: { user: CurrentUser }) {
             </button>
           </div>
 
-          <nav aria-label="Account">
-            <NavGroup items={ACCOUNT_NAV} label="Account" collapsed={collapsed} unread={unread} />
-          </nav>
+          {inStira ? (
+            <nav aria-labelledby="app-label">
+              <ul className={styles.navList}>
+                <li>
+                  <Link to="/dashboard" className={`${styles.navLink} ${styles.back}`} title={collapsed ? 'Back to SAMALI' : undefined}>
+                    <Icon name="chevronLeft" size={18} />
+                    <span className={styles.label}>Back to SAMALI</span>
+                  </Link>
+                </li>
+              </ul>
+              <p id="app-label" className={`eyebrow ${styles.groupLabel} ${styles.subLabel}`}>STIRA</p>
+              <NavGroup items={STIRA_NAV} label="STIRA" collapsed={collapsed} />
+            </nav>
+          ) : (
+            <nav aria-label="Account">
+              <NavGroup items={ACCOUNT_NAV} label="Account" collapsed={collapsed} unread={unread} />
+            </nav>
+          )}
 
           {adminNav.length > 0 && (
             <nav aria-labelledby="admin-label" className={styles.group}>
-              <p id="admin-label" className={`eyebrow ${styles.groupLabel}`}>{roleLabel}</p>
+              <p id="admin-label" className={`eyebrow ${styles.groupLabel}`}>{inStira ? `STIRA ${roleLabel.toLowerCase()}` : roleLabel}</p>
               <NavGroup items={adminNav} label={roleLabel} collapsed={collapsed} />
               {masterNav.length > 0 && (
                 <>
@@ -218,7 +267,7 @@ function Portal({ user }: { user: CurrentUser }) {
             </nav>
           )}
 
-          {user.applications.length > 0 && (
+          {!inStira && user.applications.length > 0 && (
             <nav aria-labelledby="services-label" className={styles.group}>
               <p id="services-label" className={`eyebrow ${styles.groupLabel}`}>Services</p>
               <ul className={styles.navList}>
@@ -260,16 +309,22 @@ function Portal({ user }: { user: CurrentUser }) {
             <p className={styles.crumbs}>
               <span>SAMALI</span>
               <span aria-hidden="true">/</span>
-              <span className={styles.crumbCurrent}>{current?.label ?? 'Dashboard'}</span>
+              {inStira && (
+                <>
+                  <span>STIRA</span>
+                  <span aria-hidden="true">/</span>
+                </>
+              )}
+              <span className={styles.crumbCurrent}>{current?.label ?? otherApp ?? 'Dashboard'}</span>
             </p>
 
-            {(user.isAdmin || user.isSuperAdmin) && (
+            {isStaff && (
               <nav className={styles.viewSwitch} aria-label="Dashboard view">
-                <Link to="/dashboard" aria-current={!adminView ? 'page' : undefined}>
+                <Link to={userHome} aria-current={!adminView ? 'page' : undefined}>
                   <Icon name="user" size={14} />
                   User
                 </Link>
-                <Link to={ADMIN_HOME} aria-current={adminView ? 'page' : undefined}>
+                <Link to={adminHome} aria-current={adminView ? 'page' : undefined}>
                   <Icon name="shield" size={14} />
                   {roleLabel}
                 </Link>

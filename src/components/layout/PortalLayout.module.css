@@ -494,3 +494,8 @@
     padding: 20px;
   }
 }
+
+/* "Back to SAMALI" at the top of an application's menu */
+.back {
+  color: var(--color-text-secondary);
+}

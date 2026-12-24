@@ -16,7 +16,9 @@ import {
   itemRequestRow,
   pendingItemApprovals,
   pendingReturnApprovals,
+  requestStore,
   returnRequestRow,
+  returnStore,
 } from '../../data/stira'
 import { attemptStore, isLocked, registrationStore, userStore } from '../../data/users'
 import RegistrationRequests from './RegistrationRequests'
@@ -64,8 +66,8 @@ function Stats({ items, label, layout }: { items: Stat[]; label: string; layout?
 /** Admin: STIRA requests waiting for action, oldest first */
 function StiraApprovals() {
   const [now] = useState(() => Date.now())
-  const items = pendingItemApprovals.map((r) => itemRequestRow(r, now, { admin: true }))
-  const returns = pendingReturnApprovals.map((r) => returnRequestRow(r, now, { admin: true }))
+  const items = pendingItemApprovals(requestStore.use()).map((r) => itemRequestRow(r, now, { admin: true }))
+  const returns = pendingReturnApprovals(returnStore.use()).map((r) => returnRequestRow(r, now, { admin: true }))
   const overdue = [...items, ...returns].filter((r) => r.waiting.overdue).length
   const oldest = Math.max(0, ...[...items, ...returns].map((r) => r.waiting.days))
 

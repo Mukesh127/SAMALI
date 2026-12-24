@@ -15,7 +15,9 @@ import {
   itemRequestRow,
   myItemRequests,
   myReturnRequests,
+  requestStore,
   returnRequestRow,
+  returnStore,
 } from '../../data/stira'
 import { maskEmail } from '../../data/users'
 import styles from './DashboardPage.module.css'
@@ -56,8 +58,8 @@ export default function DashboardPage() {
   const firstName = user.fullName.split(' ')[0]
   const can = (app: string) => (user.apps as string[]).includes(app)
 
-  const itemRows = myItemRequests(user.username).map((r) => itemRequestRow(r, now))
-  const returnRows = myReturnRequests(user.username).map((r) => returnRequestRow(r, now))
+  const itemRows = myItemRequests(user.username, requestStore.use()).map((r) => itemRequestRow(r, now))
+  const returnRows = myReturnRequests(user.username, returnStore.use()).map((r) => returnRequestRow(r, now))
   const services = otherRequests.filter((r) => can(r.app))
   const unread = notifications.filter((n) => !n.read).length
 
